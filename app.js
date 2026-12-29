@@ -1,9 +1,12 @@
 (() => {
   "use strict";
 
-  /* ------------------------------------------------------------------------
-     1. Verified Archive Dataset (15 entries from knowledge-library)
-     ------------------------------------------------------------------------ */
+  const CONF_LABEL = {
+    verified: "検証済",
+    observed: "観察済",
+    hypothesis: "仮説",
+  };
+
   const ENTRIES = [
     {
       id: "psychotherapy/0099",
@@ -61,7 +64,7 @@
       claim:
         "AIチャットボットによるCBTは、10研究・1,301人のメタ分析でうつ症状をd=−0.40下げたが、不安症状への効果はほぼゼロ（d=−0.03、I²=0%）だった。",
       caveat:
-        "エビデンス基盤がまだ小さく、サブグループ推定は少数研究に基づく。より大規模なネットワークメタ分析（psychotherapy/0040）と併読が必要。",
+        "エビデンス基盤がまだ小さく、サブグループ推定は少数研究に基づく。大規模NMA（psychotherapy/0040）と併読が必要。",
       source: "Yuan et al., Frontiers in Public Health, 2026-11-11",
       doi: "https://doi.org/10.3389/fpubh.2026.1997810",
     },
@@ -85,7 +88,7 @@
       claim:
         "危機で受診した大人へのオープンダイアローグは、英国の30クラスター・494人のRCT（ODDESSI）で再発までの期間を通常ケアより延ばさなかった（HR=0.95）が、入院と危機ケアへの再紹介は減り、本人の回復感と満足度は上がった。",
       caveat:
-        "事後登録であり、主要項目が有意差なしの一方で副次項目が肯定的なため、探索的知見として読む必要がある。誌上でも議論が継続中。",
+        "事後登録であり、主要項目が有意差なしの一方で副次項目が肯定的なため、探索的知見として読む必要がある。",
       source: "Pilling et al., Lancet Psychiatry, 2026-08-26",
       doi: "https://doi.org/10.1016/s2215-0366(26)00229-4",
     },
@@ -155,8 +158,7 @@
       updated: "2026-11-27",
       claim:
         "家庭医が「AIを使っています」と広告で示すと、1,030人のビネット実験で「使いません」と言う医師より温かさも有能さも低く見られ、予約したい気持ちも下がり、この不利は若い回答者ほど大きかった。",
-      caveat:
-        "架空広告のビネット実験であり、抄録に効果量は明記されていない。実際の行動選好と一致するかは別検証が必要。",
+      caveat: "架空広告のビネット実験であり、抄録に効果量は明記されていない。",
       source: "Reis et al., npj Digital Medicine, 2026-10-01",
       doi: "https://doi.org/10.1038/s41746-026-03361-3",
     },
@@ -189,8 +191,7 @@
       updated: "2026-12-02",
       claim:
         "白人の回答者が黒人の相手と人種の話題で対話する3研究（819人）では、対話に「何も感じない」中立の気持ちが強いほど、他の感情を統制しても対話の評価・相手の評価・次も話したい気持ちが下がり、それは脅威ではなく関与の低下によっていた。",
-      caveat:
-        "オンライン上の想定パートナーとの対話であり、目標操作（Study 3）を除き中立感情については相関データである。",
+      caveat: "オンライン上の想定パートナーとの対話であり、目標操作（Study 3）を除き相関データである。",
       source: "Park & Gasper, Personality and Social Psychology Bulletin, 2026-11-30",
       doi: "https://doi.org/10.1177/01461672261497427",
     },
@@ -218,177 +219,126 @@
     },
   ];
 
-  // Update count labels dynamically so numbers never drift
-  const totalCount = ENTRIES.length;
-  const psychoCount = ENTRIES.filter((e) => e.domain === "psychotherapy").length;
-  const imprCount = ENTRIES.filter((e) => e.domain === "impression").length;
-
-  const sidebarNoteStrong = document.querySelector(".sidebar__note strong");
-  if (sidebarNoteStrong) sidebarNoteStrong.textContent = `${totalCount}件`;
-
-  const chapterVSummary = document.querySelector("#archive .chapter__summary");
-  if (chapterVSummary) {
-    chapterVSummary.textContent = `本稿で参照した知識ライブラリ${totalCount}件の結論・確度・限界・一次出典DOIを一覧化する。すべての知見は「何が言えて、何がまだ言えないか」とセットで読むべきである。`;
-  }
-
-  const allChip = document.querySelector('[data-filter-domain="all"]');
-  const psychoChip = document.querySelector('[data-filter-domain="psychotherapy"]');
-  const imprChip = document.querySelector('[data-filter-domain="impression"]');
-  if (allChip) allChip.textContent = `すべて (${totalCount})`;
-  if (psychoChip) psychoChip.textContent = `心理療法 (${psychoCount})`;
-  if (imprChip) imprChip.textContent = `対人心理学 (${imprCount})`;
-
-  /* ------------------------------------------------------------------------
-     2. Reading Progress Bar & Active TOC Highlight (ScrollSpy)
-     ------------------------------------------------------------------------ */
+  /* 1. Reading progress bar */
   const progressFill = document.getElementById("progressFill");
-  const progressBar = document.querySelector(".reading-progress");
+  const progressBar = document.querySelector(".bookmark-bar");
 
   const updateProgress = () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
     if (progressFill) progressFill.style.width = `${pct.toFixed(1)}%`;
     if (progressBar) progressBar.setAttribute("aria-valuenow", String(Math.round(pct)));
   };
-
   window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
 
-  const tocLinks = Array.from(document.querySelectorAll(".toc__link"));
-  const sections = tocLinks
-    .map((link) => document.getElementById(link.dataset.section))
+  /* 2. ScrollSpy for Folio Nav */
+  const navLinks = Array.from(document.querySelectorAll(".folio-nav__link"));
+  const sections = navLinks
+    .map((l) => document.getElementById(l.dataset.section))
     .filter(Boolean);
 
   if ("IntersectionObserver" in window && sections.length > 0) {
-    const observer = new IntersectionObserver(
+    const io = new IntersectionObserver(
       (entries) => {
-        const visible = entries
+        const hit = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) {
-          const id = visible[0].target.id;
-          tocLinks.forEach((l) => l.classList.toggle("is-active", l.dataset.section === id));
+        if (hit.length > 0) {
+          const id = hit[0].target.id;
+          navLinks.forEach((l) => l.classList.toggle("is-active", l.dataset.section === id));
         }
       },
-      { rootMargin: "-15% 0px -65% 0px", threshold: 0 }
+      { rootMargin: "-18% 0px -62% 0px", threshold: 0 }
     );
-    sections.forEach((sec) => observer.observe(sec));
+    sections.forEach((s) => io.observe(s));
   }
 
-  /* Mobile TOC Toggle */
-  const tocToggle = document.getElementById("tocToggle");
-  const sidebarNav = document.getElementById("sidebarNav");
-  if (tocToggle && sidebarNav) {
-    tocToggle.addEventListener("click", () => {
-      const open = sidebarNav.classList.toggle("is-open");
-      tocToggle.setAttribute("aria-expanded", String(open));
-      tocToggle.textContent = open ? "閉じる" : "目次";
-    });
-
-    tocLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        if (window.innerWidth <= 960) {
-          sidebarNav.classList.remove("is-open");
-          tocToggle.setAttribute("aria-expanded", "false");
-          tocToggle.textContent = "目次";
-        }
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     3. Interactive Exhibit 3.1: Nonverbal Empathy × Attachment Style
-     ------------------------------------------------------------------------ */
-  const attachmentData = {
+  /* 3. Interactive Exhibit: Nonverbal Empathy × Attachment */
+  const attachModes = {
     average: {
       warmthVal: "大幅に上昇（d = 0.70）",
       warmthPct: "82%",
       compVal: "有意差なし（p = .141）",
-      compPct: "24%",
-      compAccent: false,
+      compPct: "22%",
+      compGold: false,
       note:
-        "平均的には、非言語的共感は「親しみやすく温かい」という印象を強く作るが、それだけで専門的な有能さの証明にはならない。ビッグファイブ性格特性や本人の自己評価共感性による調整効果も見られなかった。",
+        "平均的には、視線・うなずき・前傾・柔らかな声は「温かい人だ」という印象を強く作るが、専門的有能さの証明にはならない。ビッグファイブ性格特性による差もなかった。",
     },
     insecure: {
       warmthVal: "大幅に上昇（d = 0.70）",
       warmthPct: "82%",
       compVal: "有意に上昇（温かさ＋有能さの二重シグナル）",
-      compPct: "74%",
-      compAccent: true,
+      compPct: "75%",
+      compGold: true,
       note:
-        "不安型などの愛着が不安定な視聴者に限っては、視線・うなずき・柔らかな声といった非言語的共感が「温かさ」だけでなく「専門的な有能さ」の評価まで押し上げた。関係不安が強い相手ほど、非言語の安定感が信頼の土台になる。",
+        "不安型など愛着が不安定な視聴者に限っては、非言語的共感が「温かさ」だけでなく「専門的な有能さ」の評価まで押し上げた。関係不安が強い相手ほど、非言語の安定感が信頼の基盤になる。",
     },
   };
 
-  const segBtns = Array.from(document.querySelectorAll(".segmented__btn"));
+  const tabBtns = Array.from(document.querySelectorAll(".tab-switch__btn"));
   const warmthVal = document.getElementById("warmthVal");
   const warmthBar = document.getElementById("warmthBar");
   const compVal = document.getElementById("compVal");
   const compBar = document.getElementById("compBar");
-  const attachmentNote = document.getElementById("attachmentNote");
+  const attachNote = document.getElementById("attachmentNote");
 
-  segBtns.forEach((btn) => {
+  tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const mode = btn.dataset.attachment;
-      const d = attachmentData[mode];
-      if (!d) return;
-
-      segBtns.forEach((b) => {
+      const data = attachModes[btn.dataset.attachment];
+      if (!data) return;
+      tabBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-selected", String(active));
       });
-
-      if (warmthVal) warmthVal.textContent = d.warmthVal;
-      if (warmthBar) warmthBar.style.width = d.warmthPct;
+      if (warmthVal) warmthVal.textContent = data.warmthVal;
+      if (warmthBar) warmthBar.style.width = data.warmthPct;
       if (compVal) {
-        compVal.textContent = d.compVal;
-        compVal.classList.toggle("mono-val--accent", d.compAccent);
+        compVal.textContent = data.compVal;
+        compVal.classList.toggle("is-gold", data.compGold);
       }
       if (compBar) {
-        compBar.style.width = d.compPct;
-        compBar.classList.toggle("meter-track__bar--accent", d.compAccent);
+        compBar.style.width = data.compPct;
+        compBar.classList.toggle("is-gold", data.compGold);
       }
-      if (attachmentNote) attachmentNote.textContent = d.note;
+      if (attachNote) attachNote.textContent = data.note;
     });
   });
 
-  /* ------------------------------------------------------------------------
-     4. Chapter V: Filterable Archive Renderer
-     ------------------------------------------------------------------------ */
+  /* 4. Ledger Archive Renderer */
   const archiveList = document.getElementById("archiveList");
   let activeDomain = "all";
   let activeConf = "all";
 
-  const renderArchive = () => {
+  const renderLedger = () => {
     if (!archiveList) return;
-    const filtered = ENTRIES.filter((item) => {
-      const matchDomain = activeDomain === "all" || item.domain === activeDomain;
-      const matchConf = activeConf === "all" || item.confidence === activeConf;
-      return matchDomain && matchConf;
+    const list = ENTRIES.filter((e) => {
+      const dOk = activeDomain === "all" || e.domain === activeDomain;
+      const cOk = activeConf === "all" || e.confidence === activeConf;
+      return dOk && cOk;
     });
 
-    if (filtered.length === 0) {
-      archiveList.innerHTML = `<p style="color: var(--ink-muted); padding: 1.5rem 0;">該当するエントリはありません。</p>`;
+    if (list.length === 0) {
+      archiveList.innerHTML = `<p style="color:var(--ink-faded);padding:1.5rem 0;">該当する文献はありません。</p>`;
       return;
     }
 
-    archiveList.innerHTML = filtered
+    archiveList.innerHTML = list
       .map(
-        (item) => `
-      <details class="archive-item">
+        (e) => `
+      <details class="ledger-item">
         <summary>
-          <span class="archive-id">${item.id}</span>
-          <span class="archive-conf archive-conf--${item.confidence}">${item.confidence}</span>
-          <span class="archive-claim">${item.claim}</span>
-          <span class="archive-plus" aria-hidden="true">+</span>
+          <span class="ledger-id">${e.id}</span>
+          <span class="ledger-badge ledger-badge--${e.confidence}">${CONF_LABEL[e.confidence] || e.confidence}</span>
+          <span class="ledger-claim">${e.claim}</span>
+          <span class="ledger-toggle" aria-hidden="true">+</span>
         </summary>
-        <div class="archive-detail">
-          <p><span class="archive-detail__label">CAVEAT</span>${item.caveat}</p>
-          <p class="archive-detail__source">
-            SOURCE: ${item.source} · UPDATED ${item.updated} ·
-            <a href="${item.doi}" target="_blank" rel="noopener noreferrer">${item.doi}</a>
+        <div class="ledger-body">
+          <p><span class="ledger-caveat-tag">限界・注意点</span>${e.caveat}</p>
+          <p class="ledger-source">
+            出典：${e.source}（更新 ${e.updated}）<br />
+            <a href="${e.doi}" target="_blank" rel="noopener noreferrer">${e.doi}</a>
           </p>
         </div>
       </details>
@@ -403,7 +353,7 @@
       document
         .querySelectorAll("[data-filter-domain]")
         .forEach((b) => b.classList.toggle("is-active", b === btn));
-      renderArchive();
+      renderLedger();
     });
   });
 
@@ -413,9 +363,9 @@
       document
         .querySelectorAll("[data-filter-conf]")
         .forEach((b) => b.classList.toggle("is-active", b === btn));
-      renderArchive();
+      renderLedger();
     });
   });
 
-  renderArchive();
+  renderLedger();
 })();
