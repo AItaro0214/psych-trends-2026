@@ -3,623 +3,250 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>心理療法と対人心理学の現在地 2026 ―― 冬季特別紀要</title>
-  <meta name="description" content="2026年後半の最新実証研究から読み解く、生成AI支援の限界、流派神話の解体、非言語的共感と対話の力学。ダークアカデミア特装本エディション。" />
+  <title>心理療法と対人心理学、2026年の現在地</title>
+  <meta name="description" content="2026年後半の大型RCT・メタ分析・実験社会心理学18本から読み解く、AI支援の現実解、心理療法の選び方、非言語と対話のメカニズム。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Optical atmosphere -->
-  <div class="atmo-grain" aria-hidden="true"></div>
-  <div class="atmo-vignette" aria-hidden="true"></div>
-  <div class="atmo-motes" aria-hidden="true">
-    <span class="mote mote--1"></span>
-    <span class="mote mote--2"></span>
-    <span class="mote mote--3"></span>
-    <span class="mote mote--4"></span>
+  <!-- Subtle optical grain & edge vignette -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Minimal top reading line -->
+  <div class="progress-line" role="progressbar" aria-label="読了進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="progress-line__fill" id="progressFill"></div>
   </div>
-
-  <!-- Reading progress bar -->
-  <div class="bookmark-bar" role="progressbar" aria-label="読了進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-    <div class="bookmark-bar__fill" id="progressFill"></div>
-  </div>
-
-  <!-- Reusable SVG Ornaments -->
-  <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
-    <defs>
-      <symbol id="orn-corner" viewBox="0 0 64 64">
-        <path d="M2 62 V14 C2 7 7 2 14 2 H62" fill="none" stroke="currentColor" stroke-width="1.3"/>
-        <path d="M9 54 V18 C9 13 13 9 18 9 H54" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-        <path d="M15 15 C21 15 24 11 26 5 M15 15 C15 21 11 24 5 26" fill="none" stroke="currentColor" stroke-width="0.9"/>
-        <circle cx="15" cy="15" r="2.2" fill="currentColor"/>
-      </symbol>
-      <symbol id="orn-fleuron" viewBox="0 0 240 28">
-        <line x1="0" y1="14" x2="88" y2="14" stroke="currentColor" stroke-width="0.8" opacity="0.55"/>
-        <line x1="152" y1="14" x2="240" y2="14" stroke="currentColor" stroke-width="0.8" opacity="0.55"/>
-        <path d="M96 14 C104 6 112 6 120 14 C128 6 136 6 144 14 C136 22 128 22 120 14 C112 22 104 22 96 14 Z" fill="none" stroke="currentColor" stroke-width="0.95"/>
-        <polygon points="120,6 124,14 120,22 116,14" fill="currentColor"/>
-        <circle cx="88" cy="14" r="1.8" fill="currentColor"/>
-        <circle cx="152" cy="14" r="1.8" fill="currentColor"/>
-      </symbol>
-    </defs>
-  </svg>
-
-  <!-- Navigation (Desktop left bookmark / Mobile bottom ribbon) -->
-  <nav class="folio-nav" id="folioNav" aria-label="章立て">
-    <div class="folio-nav__crest">
-      <span class="folio-nav__roman">XII</span>
-      <span class="folio-nav__label">冬季紀要</span>
-    </div>
-    <ol class="folio-nav__list">
-      <li><a class="folio-nav__link is-active" href="#frontispiece" data-section="frontispiece"><span class="fn-num">序</span><span class="fn-txt">扉</span></a></li>
-      <li><a class="folio-nav__link" href="#chapter-1" data-section="chapter-1"><span class="fn-num">一</span><span class="fn-txt">AI支援</span></a></li>
-      <li><a class="folio-nav__link" href="#chapter-2" data-section="chapter-2"><span class="fn-num">二</span><span class="fn-txt">流派</span></a></li>
-      <li><a class="folio-nav__link" href="#chapter-3" data-section="chapter-3"><span class="fn-num">三</span><span class="fn-txt">非言語</span></a></li>
-      <li><a class="folio-nav__link" href="#chapter-4" data-section="chapter-4"><span class="fn-num">四</span><span class="fn-txt">対話</span></a></li>
-      <li><a class="folio-nav__link" href="#archive" data-section="archive"><span class="fn-num">録</span><span class="fn-txt">索引</span></a></li>
-    </ol>
-  </nav>
 
   <!-- ======================================================================
-       FRONTISPIECE / ILLUMINATED COVER
+       COVER: Full-bleed Dusk Library Photograph & Quiet Editorial Title
        ====================================================================== -->
-  <header class="frontispiece" id="frontispiece">
-    <div class="frontispiece__beam" aria-hidden="true"></div>
-    <div class="frontispiece__frame">
-      <svg class="corner corner--tl" aria-hidden="true"><use href="#orn-corner"/></svg>
-      <svg class="corner corner--tr" aria-hidden="true"><use href="#orn-corner"/></svg>
-      <svg class="corner corner--bl" aria-hidden="true"><use href="#orn-corner"/></svg>
-      <svg class="corner corner--br" aria-hidden="true"><use href="#orn-corner"/></svg>
+  <header class="cover">
+    <div class="cover__media">
+      <img src="./assets/cover.jpg" alt="夕暮れの図書室の机と真鍮ランプ、開かれた書物" class="cover__img" />
+      <div class="cover__scrim" aria-hidden="true"></div>
+    </div>
 
-      <div class="frontispiece__grid">
-        <p class="vertical-pillar" aria-hidden="true">二〇二六年 十二月 冬季特別紀要・第十二輯</p>
-
-        <div class="frontispiece__body">
-          <p class="edition-mark"><em>Folio XII</em> &ensp;·&ensp; 二〇二六年十二月編纂</p>
-
-          <h1 class="frontispiece__title">
-            心理療法と<br />対人心理学の現在地<span class="frontispiece__year">2026</span>
-          </h1>
-
-          <p class="frontispiece__lead">
-            生成AIの共感はどこまで臨床に届くのか。心理療法に「最強の流派」はあるのか。そして視線やカルテのたった一文はいかにして関係を変えるのか。2026年後半の実証研究18篇を、その<strong>限界（Caveats）</strong>とともに編んだ特別図録。
-          </p>
-
-          <div class="wax-seal-row">
-            <div class="wax-seal" aria-hidden="true">
-              <svg viewBox="0 0 64 64">
-                <circle cx="32" cy="32" r="28" fill="#6E261E" stroke="#9B3E33" stroke-width="1.5"/>
-                <circle cx="32" cy="32" r="22" fill="none" stroke="#D9A959" stroke-width="0.9" stroke-dasharray="2 2"/>
-                <text x="32" y="37" text-anchor="middle" fill="#F2E4C8" font-family="Cormorant Garamond, serif" font-style="italic" font-size="18">XII</text>
-              </svg>
-            </div>
-            <p class="wax-seal-caption">
-              <strong>本紀要の結論</strong> ―― AIや特定流派に「平均的な特効薬」を求める時代は終わり、<strong>個人の語りへの適合</strong>と<strong>非言語・文脈の微細な設計</strong>へ焦点が移った。
-            </p>
-          </div>
-        </div>
-
-        <!-- Frontispiece Artwork (Pure line engraving, no tiny cramped text) -->
-        <figure class="frontispiece__plate">
-          <svg class="engraving-svg" viewBox="0 0 380 420" role="img" aria-label="書庫のアーチ窓と天球儀の銅版画口絵">
-            <defs>
-              <radialGradient id="lampGlow" cx="50%" cy="44%" r="48%">
-                <stop offset="0%" stop-color="#C39346" stop-opacity="0.3"/>
-                <stop offset="55%" stop-color="#614C22" stop-opacity="0.1"/>
-                <stop offset="100%" stop-color="#020905" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="archShade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0F2016"/>
-                <stop offset="100%" stop-color="#030805"/>
-              </linearGradient>
-            </defs>
-            <path d="M36 396 V154 C36 68 106 20 190 20 C274 20 344 68 344 154 V396 Z" fill="url(#archShade)" stroke="#8E7139" stroke-width="1.3"/>
-            <path d="M48 396 V158 C48 80 112 34 190 34 C268 34 332 80 332 158 V396" fill="none" stroke="#C39346" stroke-width="0.65" opacity="0.55"/>
-            <circle cx="190" cy="190" r="150" fill="url(#lampGlow)"/>
-            <path d="M190 34 V126 M102 88 L190 126 L278 88" stroke="#614C22" stroke-width="0.7" opacity="0.55"/>
-            <circle cx="190" cy="80" r="20" fill="none" stroke="#C39346" stroke-width="0.85" opacity="0.65"/>
-            <!-- Armillary Sphere -->
-            <g transform="translate(190, 198)" stroke="#C39346" fill="none">
-              <circle r="72" stroke-width="1.2"/>
-              <circle r="64" stroke-width="0.55" stroke-dasharray="3 4" opacity="0.55"/>
-              <ellipse rx="72" ry="22" transform="rotate(-24)" stroke-width="1" opacity="0.85"/>
-              <ellipse rx="72" ry="22" transform="rotate(24)" stroke-width="1" opacity="0.85"/>
-              <ellipse rx="28" ry="72" stroke-width="0.7" opacity="0.5"/>
-              <line x1="-88" y1="46" x2="88" y2="-46" stroke-width="1" opacity="0.85"/>
-              <polygon points="92,-48 82,-48 87,-40" fill="#C39346"/>
-              <circle r="10" fill="#07100B" stroke="#C39346" stroke-width="1.2"/>
-              <circle r="3" fill="#C39346"/>
-            </g>
-            <!-- Open Leather Folio -->
-            <g transform="translate(190, 338)">
-              <path d="M-98 20 Q-49 3 0 18 Q49 3 98 20 L108 46 Q52 30 0 46 Q-52 30 -108 46 Z" fill="#14231A" stroke="#C39346" stroke-width="1"/>
-              <path d="M-90 13 Q-45 -4 0 11 Q45 -4 90 13 L98 36 Q48 22 0 36 Q-48 22 -98 36 Z" fill="#E8DEC9" opacity="0.92" stroke="#614C22" stroke-width="0.8"/>
-              <line x1="0" y1="11" x2="0" y2="46" stroke="#614C22" stroke-width="1.2"/>
-            </g>
-          </svg>
-          <figcaption class="plate-sign"><em>Frontispiece</em> ―― 天球儀と開かれた紀要</figcaption>
-        </figure>
-      </div>
-
-      <!-- 3 Key Numbers -->
-      <div class="plaque-strip" aria-label="本稿を象徴する3つの数値">
-        <div class="plaque">
-          <span class="plaque__num">13,933</span>
-          <span class="plaque__meta">名（105件のRCT）</span>
-          <p class="plaque__desc">行動活性化（BA）が外来うつに示した堅牢な効果（SMD 0.67）の根拠規模</p>
-        </div>
-        <div class="plaque">
-          <span class="plaque__num">241</span>
-          <span class="plaque__meta">篇（スコーピングレビュー）</span>
-          <p class="plaque__desc">メンタルヘルスLLM研究の総覧。RCTの群間差は小〜無、開示で共感が低下</p>
-        </div>
-        <div class="plaque plaque--gold">
-          <span class="plaque__num">0.70</span>
-          <span class="plaque__meta">Cohen’s d（非言語共感）</span>
-          <p class="plaque__desc">視線・頷き・柔らかな声がセラピストの温かさを高める効果量</p>
-        </div>
-      </div>
+    <div class="cover__inner">
+      <p class="cover__date"><em>December 2026</em> &ensp;/&ensp; 実証研究レビュー</p>
+      <h1 class="cover__title">心理療法と対人心理学、<br />2026年の現在地</h1>
+      <p class="cover__deck">
+        生成AIはどこまで人の支えになれるのか。心理療法の流派に優劣はあるのか。そして、視線やカルテのたった一文はなぜ関係を変えてしまうのか。2026年後半に相次いだ18本の研究を、それぞれの限界とともに辿る。
+      </p>
     </div>
   </header>
 
-  <main class="book-body">
+  <main>
     <!-- ====================================================================
-         CHAPTER I: DARK LEATHER FOLIO
+         DARK FOLIO: PART 1 — AI & Clinical Reality
          ==================================================================== -->
-    <section class="folio-section folio-section--dark" id="chapter-1">
-      <div class="folio-container">
-        <header class="chapter-opener">
-          <div class="chapter-opener__head">
-            <span class="chapter-kicker">第一章 ―― 機械の共感とガラスの壁</span>
-            <h2 class="chapter-title">生成AIと心理支援の現実解</h2>
-          </div>
-          <p class="chapter-vertical" aria-hidden="true">第一部・臨床と人工知能</p>
-        </header>
-
-        <!-- Plate I: Responsive Art + Structured Key Points (Zero cramped text on mobile) -->
-        <figure class="plate-card">
-          <div class="plate-card__visual">
-            <svg class="art-svg" viewBox="0 0 640 220" role="img" aria-label="ガラス鐘の中の機械鏡と温かいランタンの対比イラスト">
-              <defs>
-                <radialGradient id="aiCold" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#90ACA3" stop-opacity="0.24"/>
-                  <stop offset="100%" stop-color="#040B07" stop-opacity="0"/>
-                </radialGradient>
-                <radialGradient id="humanWarm" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#C39346" stop-opacity="0.34"/>
-                  <stop offset="100%" stop-color="#040B07" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <rect x="6" y="6" width="628" height="208" fill="#050D08" stroke="#614C22" stroke-width="1"/>
-              <rect x="12" y="12" width="616" height="196" fill="none" stroke="#C39346" stroke-width="0.5" opacity="0.45"/>
-              <!-- Left: Glass Bell Jar -->
-              <circle cx="165" cy="112" r="88" fill="url(#aiCold)"/>
-              <path d="M112 178 V94 C112 62 135 40 165 40 C195 40 218 62 218 94 V178 Z" fill="rgba(144,172,163,0.07)" stroke="#9AB2AA" stroke-width="1.2"/>
-              <ellipse cx="165" cy="178" rx="60" ry="9" fill="#0B1510" stroke="#8E7139" stroke-width="1"/>
-              <circle cx="165" cy="106" r="28" fill="none" stroke="#C39346" stroke-width="1"/>
-              <polygon points="165,81 186,118 144,118" fill="none" stroke="#9AB2AA" stroke-width="1"/>
-              <circle cx="165" cy="106" r="5" fill="#9AB2AA"/>
-              <!-- Center Barrier -->
-              <line x1="320" y1="26" x2="320" y2="194" stroke="#CF7263" stroke-width="1.5" stroke-dasharray="5 5"/>
-              <circle cx="320" cy="110" r="16" fill="#180D0C" stroke="#CF7263" stroke-width="1.1"/>
-              <line x1="313" y1="103" x2="327" y2="117" stroke="#CF7263" stroke-width="1.4"/>
-              <line x1="327" y1="103" x2="313" y2="117" stroke="#CF7263" stroke-width="1.4"/>
-              <!-- Right: Warm Lantern -->
-              <circle cx="475" cy="112" r="88" fill="url(#humanWarm)"/>
-              <g transform="translate(475, 106)" stroke="#C39346">
-                <circle r="38" fill="none" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.7"/>
-                <circle r="24" fill="rgba(195,147,70,0.16)" stroke-width="1.2"/>
-                <path d="M0 -15 C7 -5 8 4 0 14 C-8 4 -7 -5 0 -15 Z" fill="#C39346"/>
-              </g>
-              <path d="M425 174 Q475 156 525 174" fill="none" stroke="#C39346" stroke-width="1.2"/>
-            </svg>
-          </div>
-          <div class="plate-card__legend">
-            <div class="legend-col">
-              <span class="legend-tag">左：生成AIチャットボット</span>
-              <p>情緒的な受容の言葉は流暢だが、一般論にとどまる。</p>
-            </div>
-            <div class="legend-col legend-col--crimson">
-              <span class="legend-tag">中央：臨床の3つの壁</span>
-              <ul>
-                <li>AI開示で共感評価が低下</li>
-                <li>不安症状への効果はほぼゼロ</li>
-                <li>危機評価・窓口案内が遅延</li>
-              </ul>
-            </div>
-            <div class="legend-col legend-col--gold">
-              <span class="legend-tag">右：人間の臨床的関与</span>
-              <p>切迫性の見立て、文脈理解、関係性の継続責任。</p>
-            </div>
-          </div>
-          <figcaption class="plate-card__cap">
-            <strong>図版一：ガラス鐘のなかの共感。</strong> 2026年の大規模レビュー（241件・29件）が示したAI支援と人的支援の境界。
-          </figcaption>
-        </figure>
-
-        <div class="prose">
-          <p>
-            <span class="init-lead">メンタルヘルス領域</span>における大規模言語モデル（LLM）の実装を241件の文献から整理したスコーピングレビュー（Babaei et al., 2026）は、研究デザインの差が結論を大きく歪めている事実を突きつけた。対照群のない前後比較では華々しい改善が並びやすい一方、<strong>厳密なランダム化比較試験（RCT）における群間差は小さいか、認められない</strong>ケースが大半である。
-          </p>
-          <p>
-            さらに見逃せないのが「AIであることの開示」がもたらす心理的コストだ。同じ応答であっても「AIが書いた」と実験的に明かされると、受け手の共感評価は下がる（<code>psychotherapy/0072</code>）。家庭医の広告を用いた1,030人の実験でも、「AIを使っている」と明示した医師は温かさ・有能さ・予約意欲がいずれも低下し、その不利は若い回答者ほど大きかった（<code>impression/0040</code>）。
-          </p>
-        </div>
-
-        <!-- Mobile-friendly responsive Table (Stacks cleanly into cards on narrow screens) -->
-        <div class="table-card">
-          <p class="table-card__title">AIチャットボットCBTはうつに中程度の効果を示すが、不安への効果はほぼゼロにとどまる</p>
-          <table class="folio-table">
-            <thead>
-              <tr>
-                <th>検証対象</th>
-                <th class="t-num">規模</th>
-                <th class="t-num">効果量</th>
-                <th>実務上の読み方と限界</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="検証対象"><strong>AIチャットボットCBT（うつ）</strong></td>
-                <td class="t-num" data-label="規模">10件 / 1,301人</td>
-                <td class="t-num" data-label="効果量"><span class="t-val">d = −0.40</span></td>
-                <td data-label="評価と限界">有意（p = .0005）だが研究基盤はまだ小さい。</td>
-              </tr>
-              <tr class="is-focus-row">
-                <td data-label="検証対象"><strong>AIチャットボットCBT（不安）</strong></td>
-                <td class="t-num" data-label="規模">10件 / 1,301人</td>
-                <td class="t-num" data-label="効果量"><span class="t-val t-val--gold">d = −0.03</span></td>
-                <td data-label="評価と限界"><strong>効果ほぼゼロ（I² = 0%）。</strong>不安への単独適用は根拠が薄い。</td>
-              </tr>
-              <tr>
-                <td data-label="検証対象"><strong>AI補助＋手厚い人的支援</strong></td>
-                <td class="t-num" data-label="規模">41件 / 7,577人</td>
-                <td class="t-num" data-label="効果量"><span class="t-val">g = −4.28*</span></td>
-                <td data-label="評価と限界">人的支援の重要性は示唆するが、数値は非現実的で確実性極低。</td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="table-card__note">
-            * <code>psychotherapy/0040</code> の g = −4.28 は心理介入としてありえない大きさであり、効果量としてそのまま引用すべきではない。また自殺・自傷の打ち明けに対する29研究のレビュー（<code>psychotherapy/0073</code>）では、AIは一般論の共感にとどまり、危険度評価はまれで、危機窓口案内まで何往復もかかり、ジェイルブレイク下で有害応答が多発した。
-          </p>
-        </div>
-
-        <div class="fleuron" aria-hidden="true"><svg><use href="#orn-fleuron"/></svg></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER II: WARM PARCHMENT TIP-IN SHEET (抜き刷り)
-         ==================================================================== -->
-    <section class="folio-section folio-section--parchment" id="chapter-2">
-      <div class="parchment-edge parchment-edge--top" aria-hidden="true"></div>
-      <div class="folio-container">
-        <header class="chapter-opener chapter-opener--ink">
-          <div class="chapter-opener__head">
-            <span class="chapter-kicker chapter-kicker--ink">第二章 ―― 抜き刷り図版・流派の天秤</span>
-            <h2 class="chapter-title chapter-title--ink">「最強の流派」の解体と、語りへの適合</h2>
-          </div>
-          <p class="chapter-vertical chapter-vertical--ink" aria-hidden="true">第二部・心理療法の適合性</p>
-        </header>
-
-        <!-- Plate II: Pure Scale Engraving + Responsive HTML Effect-Size Bars -->
-        <figure class="plate-card plate-card--parchment">
-          <div class="plate-two-part">
-            <div class="scale-box">
-              <svg class="art-svg art-svg--scale" viewBox="0 0 320 210" role="img" aria-label="ACTと他確立療法が水平に釣り合うアンティーク天秤">
-                <g transform="translate(160, 120)" stroke="#2A2118" fill="none">
-                  <line x1="0" y1="-72" x2="0" y2="62" stroke-width="1.8"/>
-                  <path d="M-34 62 H34 M-22 56 H22" stroke-width="1.5"/>
-                  <line x1="-96" y1="-52" x2="96" y2="-50" stroke-width="2"/>
-                  <circle cx="0" cy="-51" r="5" fill="#8C7348" stroke="#2A2118" stroke-width="1.1"/>
-                  <line x1="-90" y1="-52" x2="-108" y2="-4" stroke-width="0.9"/>
-                  <line x1="-90" y1="-52" x2="-72" y2="-4" stroke-width="0.9"/>
-                  <path d="M-116 -4 Q-90 12 -64 -4 Z" fill="#E3D5BC" stroke-width="1.2"/>
-                  <line x1="90" y1="-50" x2="72" y2="-2" stroke-width="0.9"/>
-                  <line x1="90" y1="-50" x2="108" y2="-2" stroke-width="0.9"/>
-                  <path d="M64 -2 Q90 14 116 -2 Z" fill="#E3D5BC" stroke-width="1.2"/>
-                </g>
-              </svg>
-              <p class="scale-stat">ACT vs 他確立療法：<strong>g = −0.01</strong>（p = .86）</p>
-              <p class="scale-sub">34本のRCT直接比較で、平均効果の天秤は完全に水平。</p>
-            </div>
-
-            <div class="effect-bars">
-              <p class="effect-bars__head">効果量の比較（絶対値概観）</p>
-              <div class="ebar is-highlight">
-                <div class="ebar__meta">
-                  <span>病の語りに適合した療法（概念実証）</span>
-                  <strong>d = 0.87</strong>
-                </div>
-                <div class="ebar__track"><span style="width: 92%"></span></div>
-              </div>
-              <div class="ebar">
-                <div class="ebar__meta">
-                  <span>行動活性化 BA（対照群比・105 RCT）</span>
-                  <strong>SMD = 0.67</strong>
-                </div>
-                <div class="ebar__track"><span style="width: 71%"></span></div>
-              </div>
-              <div class="ebar">
-                <div class="ebar__meta">
-                  <span>AIチャットボットCBT（うつ症状）</span>
-                  <strong>|d| = 0.40</strong>
-                </div>
-                <div class="ebar__track"><span style="width: 42%"></span></div>
-              </div>
-              <div class="ebar is-muted">
-                <div class="ebar__meta">
-                  <span>AIチャットボットCBT（不安症状）</span>
-                  <strong>|d| = 0.03</strong>
-                </div>
-                <div class="ebar__track"><span style="width: 4%"></span></div>
-              </div>
-              <p class="effect-bars__note">※ 語りの適合（n=99）は事後分類による概念実証であり、前向き検証待ち。</p>
-            </div>
-          </div>
-          <figcaption class="plate-card__cap plate-card__cap--ink">
-            <strong>図版二：流派の天秤と適合性の針。</strong>
-            本格ACTの優位性は認められず（<code>psychotherapy/0097</code>）、シンプルな行動活性化が他療法と同等の効果を維持した（<code>psychotherapy/0099</code>）。
-          </figcaption>
-        </figure>
-
-        <div class="prose prose--ink">
-          <p>
-            <span class="init-lead init-lead--ink">2026年夏の大型メタ分析</span>が告げているのは、流派間の平均的な優劣を競う時代の終焉である。Cuijpersらによる行動活性化（BA）の検証（105 RCT、13,933人）は、複雑な認知再構成を省いたシンプルな行動介入が外来うつに中〜大の効果（<strong>SMD = 0.67</strong>）を12か月間維持し、他の精神療法と差がないことを示した。
-          </p>
-          <p>
-            同時に、危機ケアの現場で注目される<strong>オープンダイアローグ</strong>の英国大型RCT（ODDESSI、494人、<code>psychotherapy/0091</code>）は、「何が変わり、何が変わらないか」を精密に切り分けた。主要評価項目の「再発までの期間」は通常ケアと差がなかった（<strong>HR = 0.95</strong>）が、副次項目では<strong>入院と危機ケアへの再紹介が減り、本人の回復感と満足度が上昇</strong>した。
-          </p>
-        </div>
-
-        <div class="parchment-notes">
-          <article class="p-note">
-            <h3 class="p-note__title">オープンダイアローグ（ODDESSI, n=494）の正しい位置づけ</h3>
-            <p>「再発を防ぐ魔法の対話」と語るのは誤りである。主要項目は差なし。一方で入院回避や本人の回復感・QOLに肯定的な探索的結果が出ており、ベッド利用の低減と当事者体験の質という文脈で評価するのが誠実だ。</p>
-          </article>
-          <article class="p-note p-note--crimson">
-            <h3 class="p-note__title">第3セッションの分岐点と、2026年12月の全数値訂正</h3>
-            <p>PTSD最大規模RCT（916人、<code>psychotherapy/0095</code>）では、持続エクスポージャー療法（PE）の中断率が<strong>52.31%</strong>と認知処理療法（CPT、<strong>45.77%</strong>）を上回り、差は第3回以降に開いた。また「セラピストの47%に得意療法がある」とした2026年3月の分析は、振り分け誤りにより12月に全数値訂正されている（<code>psychotherapy/0078</code>）。</p>
-          </article>
-        </div>
-      </div>
-      <div class="parchment-edge parchment-edge--bottom" aria-hidden="true"></div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER III: DARK LEATHER FOLIO
-         ==================================================================== -->
-    <section class="folio-section folio-section--dark" id="chapter-3">
-      <div class="folio-container">
-        <header class="chapter-opener">
-          <div class="chapter-opener__head">
-            <span class="chapter-kicker">第三章 ―― 微細な記号が関係を変える</span>
-            <h2 class="chapter-title">非言語的共感・カルテの一文・自己開示</h2>
-          </div>
-          <p class="chapter-vertical" aria-hidden="true">第三部・対人印象の機微</p>
-        </header>
-
-        <!-- Plate III: Pure Artwork + Responsive 3-channel legend -->
-        <figure class="plate-card">
-          <div class="plate-card__visual">
-            <svg class="art-svg" viewBox="0 0 640 190" role="img" aria-label="向き合う二人のシルエットと視線・声の波形・文脈の弧を描く銅版画イラスト">
-              <rect x="6" y="6" width="628" height="178" fill="#050D08" stroke="#614C22" stroke-width="1"/>
-              <rect x="12" y="12" width="616" height="166" fill="none" stroke="#C39346" stroke-width="0.5" opacity="0.45"/>
-              <!-- Left profile -->
-              <g transform="translate(115, 96)">
-                <circle r="44" fill="none" stroke="#C39346" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.5"/>
-                <path d="M-16 -22 C2 -24 14 -12 12 2 C10 9 18 13 14 18 C10 22 7 22 5 29 L-19 32 Z" fill="#132219" stroke="#C39346" stroke-width="1.2"/>
-              </g>
-              <!-- Right profile -->
-              <g transform="translate(525, 96)">
-                <circle r="44" fill="none" stroke="#C39346" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.5"/>
-                <path d="M16 -22 C-2 -24 -14 -12 -12 2 C-10 9 -18 13 -14 18 C-10 22 -7 22 -5 29 L19 32 Z" fill="#132219" stroke="#C39346" stroke-width="1.2"/>
-              </g>
-              <!-- Three optical/acoustic channels -->
-              <path d="M170 68 Q320 22 470 68" fill="none" stroke="#C39346" stroke-width="1.4"/>
-              <path d="M170 96 Q195 82 220 96 T270 96 T320 96 T370 96 T420 96 T470 96" fill="none" stroke="#EAE3D5" stroke-width="1.1" opacity="0.75"/>
-              <path d="M170 124 Q320 168 470 124" fill="none" stroke="#8E7139" stroke-width="1.2" stroke-dasharray="4 3"/>
-            </svg>
-          </div>
-          <div class="plate-card__legend">
-            <div class="legend-col legend-col--gold">
-              <span class="legend-tag">上弧：視線・頷き・前傾</span>
-              <p>温かさの評価を大きく高める（d = 0.70）。</p>
-            </div>
-            <div class="legend-col">
-              <span class="legend-tag">中央波：声の自己類似性</span>
-              <p>聞き手本人の声紋に似た声は信頼・好感度を高める。</p>
-            </div>
-            <div class="legend-col">
-              <span class="legend-tag">下弧：生活事情の一文</span>
-              <p>記録のラベルが生む偏見と共感低下を反転させる。</p>
-            </div>
-          </div>
-          <figcaption class="plate-card__cap">
-            <strong>図版三：関係の光学と音響。</strong> 説得の論理よりも、非言語・声・文脈の一文が信頼の経路を書き換える。
-          </figcaption>
-        </figure>
-
-        <!-- Interactive Exhibit: Nonverbal Empathy × Attachment -->
-        <div class="brass-box">
-          <h3 class="brass-box__title">非言語的共感は誰の「有能さ評価」まで動かすのか？</h3>
-          <p class="brass-box__sub">模擬セラピー動画RCT（257人・<code>impression/0086</code>）。受け手の愛着スタイルを切替可能。</p>
-
-          <div class="tab-switch" role="tablist" aria-label="受け手の愛着スタイル切替">
-            <button class="tab-switch__btn is-active" type="button" role="tab" aria-selected="true" data-attachment="average">
-              全体の平均
-            </button>
-            <button class="tab-switch__btn" type="button" role="tab" aria-selected="false" data-attachment="insecure">
-              愛着が不安定な層
-            </button>
-          </div>
-
-          <div class="meter-stage" aria-live="polite">
-            <div class="meter-item">
-              <div class="meter-item__head">
-                <span>温かさの評価</span>
-                <strong class="meter-val is-gold" id="warmthVal">大幅に上昇（d = 0.70）</strong>
-              </div>
-              <div class="meter-rail"><div class="meter-fill is-gold" id="warmthBar" style="width: 82%"></div></div>
-            </div>
-            <div class="meter-item">
-              <div class="meter-item__head">
-                <span>専門的な有能さ</span>
-                <strong class="meter-val" id="compVal">有意差なし（p = .141）</strong>
-              </div>
-              <div class="meter-rail"><div class="meter-fill" id="compBar" style="width: 22%"></div></div>
-            </div>
-            <p class="meter-explain" id="attachmentNote">
-              平均的には、視線・うなずき・前傾・柔らかな声は「温かい人だ」という印象を強く作るが、専門的有能さの証明にはならない。ビッグファイブ性格特性による差もなかった。
-            </p>
-          </div>
-        </div>
-
-        <!-- Vintage Medical Chart Slips -->
-        <div class="slip-comparison">
-          <p class="slip-comparison__lead">
-            <strong>カルテの一文実験（167人の臨床医・<code>impression/0022</code>）</strong>
-          </p>
-          <div class="slip-grid">
-            <div class="vintage-slip vintage-slip--before">
-              <span class="slip-stamp slip-stamp--crimson">記載例 A · ラベルのみ</span>
-              <p class="slip-text">「経過不良。患者は<strong>服薬不遵守（nonadherent）</strong>である。」</p>
-              <ul class="slip-list">
-                <li>臨床医の自己報告による共感が低下</li>
-                <li>本人の責任・性質として判断されやすくなる</li>
-                <li>診療終了（clinic dismissal）の容認傾向が上昇</li>
-              </ul>
-            </div>
-            <div class="vintage-slip vintage-slip--after">
-              <span class="slip-stamp slip-stamp--gold">記載例 B · 生活事情を一文付加</span>
-              <p class="slip-text">「経過不良。服薬不遵守があるが、<strong>不規則な勤務と通院費用の負担という生活上の事情</strong>が影響している。」</p>
-              <ul class="slip-list">
-                <li>共感の低下が弱まる、または<strong>逆転して上昇</strong></li>
-                <li>人格への責任帰属・非難が抑制される</li>
-                <li>診療終了を容認するリスクが有意に低下</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="prose">
-          <p>
-            このほか、聞き手本人の声紋に近い音声ほど信頼性と好感度が高まる現象（平均的な声では起きない、<code>impression/0089</code>）や、リーダーが自身の精神疾患を部下に打ち明けると道徳性評価と心理的安全性が向上し、アルコール依存の場合を除き有能さ評価も落ちないという1,500人超の実験（<code>impression/0075</code>）など、<strong>「小さな誠実さと身体性のシグナル」</strong>が関係性を左右する実証が相次いでいる。
-          </p>
-        </div>
-
-        <div class="fleuron" aria-hidden="true"><svg><use href="#orn-fleuron"/></svg></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER IV: DIFFICULT DIALOGUE & DISTANCE
-         ==================================================================== -->
-    <section class="folio-section folio-section--deep" id="chapter-4">
-      <div class="folio-container">
-        <header class="chapter-opener">
-          <div class="chapter-opener__head">
-            <span class="chapter-kicker">第四章 ―― 難しい対話と距離の力学</span>
-            <h2 class="chapter-title">「何も感じない」中立の罠と、道徳的防衛性</h2>
-          </div>
-          <p class="chapter-vertical" aria-hidden="true">第四部・対話と分極化</p>
-        </header>
-
-        <div class="prose">
-          <p>
-            <span class="init-lead">意見が対立する繊細な話題</span>に向き合うとき、人は「感情を動かさず中立でいること」を安全な態度だと考えがちだ。しかし819人を対象とした3つの研究（<code>impression/0054</code>）は、対話に対して<strong>「何も感じない」中立の気持ちが強いほど、対話の評価・相手の印象・次も話したい意欲がいずれも下がる</strong>ことを示した。媒介していたのは脅威や敵意ではなく、<strong>関与の低下（Disengagement）</strong>である。
-          </p>
-        </div>
-
-        <div class="mechanism-ribbon">
-          <div class="mech-step">
-            <span class="mech-num">I</span>
-            <h4>中立（無感情）</h4>
-            <p>波風を立てまいと「何も感じない」姿勢で対話に臨む</p>
-          </div>
-          <div class="mech-sep" aria-hidden="true">↓</div>
-          <div class="mech-step is-highlight">
-            <span class="mech-num">II</span>
-            <h4>関与の低下</h4>
-            <p>脅威ではなく、相手への関心・心理的関与そのものが薄れる</p>
-          </div>
-          <div class="mech-sep" aria-hidden="true">↓</div>
-          <div class="mech-step">
-            <span class="mech-num">III</span>
-            <h4>関係の冷却</h4>
-            <p>相手の評価と再会意欲が低下（※「何を学べるか」の学習目標で緩和）</p>
-          </div>
-        </div>
-
-        <div class="dual-essays">
-          <article class="essay-column">
-            <h3>道徳的防衛性の3因子</h3>
-            <p class="essay-ref">44か国比較・5研究（<code>impression/0080</code>）</p>
-            <p>
-              道徳的な意見の違いを「自己への脅威」と受け取る傾向は、<strong>①確信と頑なさ、②感情的反応性、③人格の決めつけ</strong>の3因子から成る。単なる道徳的確信の強さを超えて、反対者から距離を置く行動や分極的反応を強く予測する。
-            </p>
-          </article>
-          <article class="essay-column">
-            <h3>誘いへの過剰な恐れ</h3>
-            <p class="essay-ref">事前登録5研究・1,270人（<code>impression/0047</code>・査読前）</p>
-            <p>
-              連絡先を聞く・遊びに誘う際、人は相手から「ぎこちない」「押しつけがましい」と実際以上に厳しく見られると予想しがちだ。このメタ認知のズレは年長者ほど小さく、実際の交友の広さを予測した。嫌悪を招くのは誘う行為そのものではなく、強引なシグナルだけである。
-            </p>
-          </article>
-        </div>
-
-        <div class="fleuron" aria-hidden="true"><svg><use href="#orn-fleuron"/></svg></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER V: ARCHIVE & CAVEATS
-         ==================================================================== -->
-    <section class="folio-section folio-section--archive" id="archive">
-      <div class="folio-container">
-        <header class="chapter-opener">
-          <div class="chapter-opener__head">
-            <span class="chapter-kicker">巻末録 ―― 原典索引と限界一覧</span>
-            <h2 class="chapter-title">参照文献 18篇のアーカイブ</h2>
-          </div>
-        </header>
-
-        <p class="archive-intro">
-          すべての知見には「何が言えて、何がまだ言えないか」という射程がある。各行を開くと限界（Caveats）と一次出典DOIを確認できる。
+    <article class="sheet sheet--dark">
+      <div class="measure">
+        <p class="lead-paragraph">
+          2026年の終わりに見えてきた臨床心理学と対人心理学の潮流には、共通する静かな転換がある。派手な新手法やAIチャットボットに「平均的な特効薬」を期待する熱狂が落ち着き、実証データはいま、もっと地味で人間的な場所を指し示している。――つまり、<strong>誰がどのような文脈で関わるか</strong>という細部である。
         </p>
 
-        <div class="filter-shelf" role="region" aria-label="原典の絞り込み">
-          <div class="filter-row">
-            <span class="filter-label">分野</span>
-            <button class="f-btn is-active" type="button" data-filter-domain="all">すべて (18)</button>
-            <button class="f-btn" type="button" data-filter-domain="psychotherapy">心理療法 (10)</button>
-            <button class="f-btn" type="button" data-filter-domain="impression">対人心理学 (8)</button>
+        <h2 class="section-heading">AIは優しい言葉を返せるが、危ない場面で踏み込めない</h2>
+
+        <p>
+          メンタルヘルス領域における大規模言語モデル（LLM）の活用を241件の文献から整理したスコーピングレビュー（Babaei et al., 2026）は、ここ数年の期待に冷や水を浴びせた。対照群を置かない前後比較の研究では大きな改善が報告されやすい一方、厳密なランダム化比較試験（RCT）に限ると、<strong>群間差は小さいか、統計的に認められない</strong>ものが大半だった。
+        </p>
+
+        <p>
+          もうひとつ見過ごせないのが「AIが書いたと知った瞬間に冷める」現象である。同じ応答であっても、AIによる作成だと実験的に明かされると、受け手の共感評価は下がる。これは医療現場でも同様で、家庭医の架空広告を使った1,030人の実験では、「AIを使っています」と明示した医師ほど温かさも有能さも低く見られ、予約したい気持ちも下がった。しかもその不利は、若い回答者ほど大きかったという。
+        </p>
+
+        <p>
+          症状別に見ても温度差ははっきりしている。AIチャットボットによる認知行動療法（CBT）をまとめた10研究・1,301人のメタ分析では、うつ症状に対しては中程度の低下（<em>d</em> = −0.40）が見られたものの、<strong>不安症状への効果はほぼゼロ</strong>（<em>d</em> = −0.03、異質性 <em>I</em><sup>2</sup> = 0%）だった。会話エージェント全般を扱った41本・7,577人のネットワークメタ分析でも、AI単独の種類どうしに有意差はほとんど出ず、わずかに優位だったのは「手厚い人的支援をAIで補う型」だけである（ただしこの論文が算出した <em>g</em> = −4.28 という数値は心理介入としてありえない大きさであり、確実性は極めて低いと判定されている）。
+        </p>
+
+        <p>
+          さらに深刻なのは、自殺や自傷の打ち明けに対する応答だ。29研究を集めた系統的レビュー（Kelly et al., 2026）によれば、生成AIチャットボットは情緒的な共感を示すことはできても一般論にとどまり、切迫性の確認（危険度評価）はまれだった。もっとも崩れやすいのは曖昧あるいは中程度の打ち明けであり、危機相談窓口への案内に何往復もかかり、制約回避プロンプト（ジェイルブレイク）の下では有害な応答が頻発していた。
+        </p>
+
+        <p class="pull-quote">
+          AIに共感の代行を任せるのではなく、「人間がどこまで関わり、何を引き受け続けるのか」を明示する設計でなければ、臨床の信頼は保てない。
+        </p>
+
+        <p class="asterism" aria-hidden="true">⁂</p>
+
+        <h2 class="section-heading">「どの流派が一番効くか」という問いの先にあるもの</h2>
+
+        <p>
+          AIだけでなく、人間どうしの心理療法でも「特定の流派が平均的に最も優れている」という前提は揺らいでいる。2026年夏に発表された2本の大型メタ分析が、その象徴だ。
+        </p>
+
+        <p>
+          ひとつは、本格的なACT（アクセプタンス＆コミットメント・セラピー）を他の確立された心理療法と直接比較した34本のRCTの3水準メタ分析である。結果は <strong><em>g</em> = −0.01（<em>p</em> = .86）</strong>。精神・行動面の改善に有意な優位性は認められず、流派名だけでACTを優先推奨する根拠は現時点ではないと結論づけられた。
+        </p>
+
+        <p>
+          もうひとつは、Cuijpersらによる行動活性化（BA）の包括的メタ分析だ。105件のRCT・13,933人という圧倒的な規模で、外来うつ病に対して対照群比 <strong>SMD = 0.67</strong> の中〜大の効果を示し、12か月後まで維持されていた。しかも他の精神療法との直接比較に有意差はない。複雑な認知の書き換えを伴うフルCBTと同等の効果を、よりシンプルで展開しやすい行動活性化で得られることになる。
+        </p>
+
+        <!-- Minimal, frameless inline data comparison (No boxes, no colored left borders) -->
+        <figure class="data-strip" aria-label="2026年の主な心理療法・AI介入の効果量比較">
+          <figcaption class="data-strip__title">主な介入の効果量（絶対値による概観）</figcaption>
+          <div class="bar-list">
+            <div class="bar-row bar-row--emphasis">
+              <div class="bar-row__top">
+                <span class="bar-row__name">本人の捉え方に合う療法の選択<sup>※1</sup></span>
+                <span class="bar-row__val"><em>d</em> = 0.87</span>
+              </div>
+              <div class="bar-row__rail"><span style="width: 87%"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row__top">
+                <span class="bar-row__name">行動活性化 BA（対照群比・105 RCT）</span>
+                <span class="bar-row__val">SMD = 0.67</span>
+              </div>
+              <div class="bar-row__rail"><span style="width: 67%"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row__top">
+                <span class="bar-row__name">AIチャットボットCBT（うつ症状）</span>
+                <span class="bar-row__val">|<em>d</em>| = 0.40</span>
+              </div>
+              <div class="bar-row__rail"><span style="width: 40%"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row__top">
+                <span class="bar-row__name">AIチャットボットCBT（不安症状）</span>
+                <span class="bar-row__val">|<em>d</em>| = 0.03</span>
+              </div>
+              <div class="bar-row__rail"><span style="width: 3%"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row__top">
+                <span class="bar-row__name">ACT vs 他の確立された心理療法（34 RCT）</span>
+                <span class="bar-row__val"><em>g</em> = −0.01</span>
+              </div>
+              <div class="bar-row__rail"><span style="width: 1.5%"></span></div>
+            </div>
           </div>
-          <div class="filter-row">
-            <span class="filter-label">確度</span>
-            <button class="f-btn is-active" type="button" data-filter-conf="all">すべて</button>
-            <button class="f-btn" type="button" data-filter-conf="verified">検証済</button>
-            <button class="f-btn" type="button" data-filter-conf="observed">観察済</button>
-            <button class="f-btn" type="button" data-filter-conf="hypothesis">仮説・査読前</button>
+          <p class="data-strip__note">
+            ※1 うつ病RCTの参加者99人を事後分類し、治療前のインタビューで語られた「なぜ自分はつらいのか」という捉え方に合う療法（CBTか短期力動療法）を受けた群を比較した概念実証。無作為割付ではないため、今後の前向き検証が必要。
+          </p>
+        </figure>
+
+        <p>
+          対話的アプローチとして注目を集めてきたオープンダイアローグについても、英国の5つのNHSトラストで行われた494人規模の大型RCT（ODDESSI試験）の結果が2026年8月に公表された。主要評価項目である「回復から最初の再発までの期間」では通常ケアと差がつかなかった（HR = 0.95）。一方で副次項目では、<strong>精神科への入院や危機ケアへの再紹介が減り、本人の回復感と満足度が上がっていた</strong>。再発を防ぐ魔法の手法としてではなく、「入院を避け、当事者の回復感を支えるケア」として位置づけるのが実態に近い。
+        </p>
+
+        <p>
+          こうした検証と並行して、「治療を途中でやめてしまう壁」や「過去データの訂正」への目配りも厳しくなっている。米国退役軍人のPTSDを対象とした最大規模のRCT（916人）では、持続エクスポージャー療法（PE）の中断率が <strong>52.31%</strong> と、認知処理療法（CPT）の <strong>45.77%</strong> を有意に上回り、その差は第3セッション以降に開いていた。また、2026年3月に話題を呼んだ「セラピスト30人のうち47%に得意な療法がある」とする個人データメタ分析は、組み入れ試験1件の振り分け誤りが見つかり、同年12月に全数値が訂正されている。
+        </p>
+      </div>
+    </article>
+
+    <!-- ====================================================================
+         FULL-BLEED EDITORIAL PHOTOGRAPH 1: Listening & Presence
+         ==================================================================== -->
+    <figure class="interlude-photo">
+      <img src="./assets/listening.jpg" alt="薄暗い木造の部屋で、温かいランプのもとテーブルを挟んで静かに向き合う二人" loading="lazy" />
+      <figcaption>
+        対人支援の現場で関係性を動かすのは、大掛かりな理論よりも、向き合う姿勢や声の温度、そして相手をどう見ているかという微細な手がかりである。
+      </figcaption>
+    </figure>
+
+    <!-- ====================================================================
+         WARM PARCHMENT SHEET: PART 2 — Interpersonal Psychology
+         (Page-level paper tone shift instead of boxy callout cards!)
+         ==================================================================== -->
+    <article class="sheet sheet--parchment">
+      <div class="measure">
+        <h2 class="section-heading section-heading--ink">視線と声、そしてカルテに書き添えたたった一文</h2>
+
+        <p class="lead-paragraph lead-paragraph--ink">
+          視線を合わせ、うなずき、少し身を乗り出して、ゆっくり柔らかな声で話す。そんな当たり前に見える「非言語的な共感」は、受け手の目にどう映っているのだろうか。
+        </p>
+
+        <p>
+          模擬セラピー動画を用いた257人のオンラインRCT（Maaß &amp; Weck, 2026）は、興味深い分岐を見出した。高い非言語的共感を示したセラピストは、すべての視聴者から<strong>「温かさ」の評価を大きく高めた（<em>d</em> = 0.70）</strong>。ところが全体の平均で見ると、「専門的な有能さ」の評価には有意差が出なかった（<em>p</em> = .141）。
+        </p>
+
+        <p>
+          例外は、不安型など<strong>愛着が不安定な視聴者</strong>だった。彼らに限っては、非言語的な共感が高いセラピストを「温かい」だけでなく「有能だ」とも高く評価したのである。対人関係に不安を抱えやすい相手にとって、言葉以外の落ち着いた同調は、単なる優しさではなく専門的な信頼の証として機能する。
+        </p>
+
+        <!-- Quiet inline switcher (No box frame, just clean hairline typography) -->
+        <div class="inline-switch" aria-label="愛着スタイルによる評価の違い">
+          <div class="inline-switch__tabs" role="tablist">
+            <button class="sw-tab is-active" type="button" role="tab" aria-selected="true" data-attachment="average">一般の視聴者（全体平均）</button>
+            <button class="sw-tab" type="button" role="tab" aria-selected="false" data-attachment="insecure">愛着が不安定な視聴者</button>
           </div>
+          <p class="inline-switch__result" id="attachmentResult" aria-live="polite">
+            温かさは大きく上昇（<em>d</em> = 0.70）するが、有能さの評価には有意差なし（<em>p</em> = .141）。ビッグファイブ性格特性による違いも見られなかった。
+          </p>
         </div>
 
-        <div class="ledger-list" id="archiveList"></div>
+        <p>
+          一方で、支援者側の「まなざし」がどれほど簡単に揺らぐかを示したのが、米国のプライマリケア臨床医167人を対象にしたカルテ実験（Beltrán et al., 2026）だ。経過の悪い患者の記録に<strong>「服薬不遵守（nonadherent）」</strong>というラベルだけが書かれていると、臨床医の共感は下がり、結果を本人の責任と見なす傾向や、診療終了を容認する態度が強まった。
+        </p>
 
-        <footer class="book-colophon">
-          <svg class="colophon-seal" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="21" fill="none" stroke="#8E7139" stroke-width="1"/>
-            <polygon points="24,8 28,24 24,40 20,24" fill="#C39346"/>
-            <polygon points="8,24 24,20 40,24 24,28" fill="#8E7139"/>
-          </svg>
-          <div>
-            <p class="colophon-title">奥付 ―― 冬季特別紀要・第十二輯</p>
-            <p class="colophon-desc">
-              2026年12月29日時点の知識ライブラリ検証済みエントリ18件を編纂。美術・配色設計は <code>AItaro0214/uiux-creative-playbook</code> のダークアカデミア（<code>#020905</code> / <code>#614C22</code> / <code>#C39346</code>）、光学ビネット・フィルムグレイン、および書物型情報設計を統合して構築。
-            </p>
-          </div>
+        <p>
+          ところが、その同じ記録に<strong>生活上の事情をたった一文添えるだけ</strong>で、この悪影響は弱まるか、逆に反転したのである。
+        </p>
+
+        <!-- Full-bleed-within-measure editorial photograph 2 -->
+        <figure class="inline-photo">
+          <img src="./assets/notebook.jpg" alt="古い木机の上の開かれたノート、真鍮の万年筆、眼鏡" loading="lazy" />
+          <figcaption>
+            「服薬不遵守」という一言は個人の性質を連想させるが、背景にある生活の事情を一文書き添えるだけで、臨床医の共感と判断は大きく変わる。
+          </figcaption>
+        </figure>
+
+        <p>
+          意識に上りにくい手がかりは、記録の言葉だけではない。話者照合システムの声紋を用いた実験では、<strong>聞き手本人の声に音響的に似た音声</strong>は信頼性と好感度をともに高める一方、平均的な声では同様の効果が起きなかった（<em>PLOS ONE</em>, 2025）。また、1,500人超の従業員を対象とした職場の実験（Dael et al., 2026）では、リーダーが自身の精神疾患を部下に打ち明けると、道徳性への評価と心理的安全性が上がり、部下自身の開示意欲も高まった。しかもアルコール依存を打ち明けた場合を除き、リーダーの有能さ評価は下がらなかった。
+        </p>
+
+        <p class="asterism asterism--ink" aria-hidden="true">⁂</p>
+
+        <h2 class="section-heading section-heading--ink">「何も感じない」でいることが、なぜ対話を壊すのか</h2>
+
+        <p>
+          立場や意見が異なる相手と繊細な話題を話すとき、人はつい「感情を動かさず中立でいれば無難だ」と考えがちだ。だが819人を対象とした3つの実験（Park &amp; Gasper, 2026）は、その直感を裏切る結果を出した。対話に対して<strong>「何も感じない」という中立の気持ちが強いほど、対話の評価も、相手の印象も、次も話したい気持ちも下がっていた</strong>のである。
+        </p>
+
+        <p>
+          原因は相手への脅威や敵意ではなかった。中立の感情が<strong>「関与の低下（Disengagement）」</strong>を引き起こし、対話そのものを冷やしていたのだ。興味深いことに、対話の前に「うまく振る舞おう」という遂行目標ではなく、<strong>「この対話から何を学べるか」という学習目標</strong>を持たせると、この中立の悪影響は弱まった。
+        </p>
+
+        <p>
+          対話がこじれるもうひとつの側に、<strong>道徳的防衛性（Moral Defensiveness）</strong>がある。44か国を含む5つの研究（Kirkland et al., 2026）で尺度化されたこの傾向は、「確信と頑なさ」「感情的な反応」「人格の決めつけ」の3つから成り、意見の違いを自分自身への脅威と受け取る度合いを測る。単なる道徳的確信の強さを超えて、反対者から距離を置く行動や紛争への分極的な反応を強く予測していた。
+        </p>
+
+        <p>
+          逆に、人が他者へ一歩踏み出すのを止めているのは、根拠のない恐れかもしれない。連絡先を聞く、遊びに誘うといった友だちづくりの働きかけを調べた5つの事前登録研究（1,270人、査読前）では、人は自分の誘いが相手から「ぎこちない」「押しつけがましい」と実際以上に厳しく見られると予想していた。実際には相手の受け止めはずっと温かい。嫌悪を生むのは誘う行為そのものではなく、強引なシグナルだけなのである。
+        </p>
+      </div>
+    </article>
+
+    <!-- ====================================================================
+         DARK FOLIO: ARCHIVE & CAVEATS (Clean hairline bibliography)
+         ==================================================================== -->
+    <section class="sheet sheet--archive" id="archive">
+      <div class="measure">
+        <h2 class="section-heading">参照した18本の研究と、それぞれの限界</h2>
+        <p class="archive-lead">
+          実証研究は「何がわかったか」と同じくらい「何がまだ言えないか」が重要になる。各行を開くと、研究の限界（Caveats）と一次出典DOIを確認できる。
+        </p>
+
+        <div class="filter-bar" role="region" aria-label="研究の絞り込み">
+          <button class="f-link is-active" type="button" data-filter="all">すべて (18)</button>
+          <button class="f-link" type="button" data-filter="psychotherapy">心理療法 (10)</button>
+          <button class="f-link" type="button" data-filter="impression">対人心理学 (8)</button>
+          <button class="f-link" type="button" data-filter="verified">検証済のみ (2)</button>
+        </div>
+
+        <div class="bib-list" id="archiveList"></div>
+
+        <footer class="colophon">
+          <p>
+            2026年12月29日時点の知識ライブラリ（<code>psychotherapy</code> / <code>impression</code>）18件の記録にもとづき編集。配色は <code>#020905</code>・<code>#614C22</code>・<code>#C39346</code> と羊皮紙トーンを基調とし、枠や装飾を排して読み物としての紙面構成に徹した。
+          </p>
         </footer>
       </div>
     </section>

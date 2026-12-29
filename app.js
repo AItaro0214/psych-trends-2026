@@ -1,10 +1,10 @@
 (() => {
   "use strict";
 
-  const CONF_LABEL = {
+  const CONF_JP = {
     verified: "検証済",
     observed: "観察済",
-    hypothesis: "仮説",
+    hypothesis: "仮説・査読前",
   };
 
   const ENTRIES = [
@@ -219,10 +219,9 @@
     },
   ];
 
-  /* 1. Reading progress bar */
+  /* 1. Top reading line */
   const progressFill = document.getElementById("progressFill");
-  const progressBar = document.querySelector(".bookmark-bar");
-
+  const progressBar = document.querySelector(".progress-line");
   const updateProgress = () => {
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
@@ -232,114 +231,56 @@
   window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
 
-  /* 2. ScrollSpy for Folio Nav */
-  const navLinks = Array.from(document.querySelectorAll(".folio-nav__link"));
-  const sections = navLinks
-    .map((l) => document.getElementById(l.dataset.section))
-    .filter(Boolean);
-
-  if ("IntersectionObserver" in window && sections.length > 0) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        const hit = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (hit.length > 0) {
-          const id = hit[0].target.id;
-          navLinks.forEach((l) => l.classList.toggle("is-active", l.dataset.section === id));
-        }
-      },
-      { rootMargin: "-18% 0px -62% 0px", threshold: 0 }
-    );
-    sections.forEach((s) => io.observe(s));
-  }
-
-  /* 3. Interactive Exhibit: Nonverbal Empathy × Attachment */
-  const attachModes = {
-    average: {
-      warmthVal: "大幅に上昇（d = 0.70）",
-      warmthPct: "82%",
-      compVal: "有意差なし（p = .141）",
-      compPct: "22%",
-      compGold: false,
-      note:
-        "平均的には、視線・うなずき・前傾・柔らかな声は「温かい人だ」という印象を強く作るが、専門的有能さの証明にはならない。ビッグファイブ性格特性による差もなかった。",
-    },
-    insecure: {
-      warmthVal: "大幅に上昇（d = 0.70）",
-      warmthPct: "82%",
-      compVal: "有意に上昇（温かさ＋有能さの二重シグナル）",
-      compPct: "75%",
-      compGold: true,
-      note:
-        "不安型など愛着が不安定な視聴者に限っては、非言語的共感が「温かさ」だけでなく「専門的な有能さ」の評価まで押し上げた。関係不安が強い相手ほど、非言語の安定感が信頼の基盤になる。",
-    },
+  /* 2. Quiet inline switcher for attachment style */
+  const resultEl = document.getElementById("attachmentResult");
+  const tabs = Array.from(document.querySelectorAll(".sw-tab"));
+  const texts = {
+    average:
+      "温かさは大きく上昇（<em>d</em> = 0.70）するが、有能さの評価には有意差なし（<em>p</em> = .141）。ビッグファイブ性格特性による違いも見られなかった。",
+    insecure:
+      "温かさ（<em>d</em> = 0.70）だけでなく、<strong>専門的な有能さの評価も有意に上昇</strong>。関係不安が強い相手にとって、非言語の安定感は信頼の証として働く。",
   };
 
-  const tabBtns = Array.from(document.querySelectorAll(".tab-switch__btn"));
-  const warmthVal = document.getElementById("warmthVal");
-  const warmthBar = document.getElementById("warmthBar");
-  const compVal = document.getElementById("compVal");
-  const compBar = document.getElementById("compBar");
-  const attachNote = document.getElementById("attachmentNote");
-
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const data = attachModes[btn.dataset.attachment];
-      if (!data) return;
-      tabBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const mode = tab.dataset.attachment;
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
       });
-      if (warmthVal) warmthVal.textContent = data.warmthVal;
-      if (warmthBar) warmthBar.style.width = data.warmthPct;
-      if (compVal) {
-        compVal.textContent = data.compVal;
-        compVal.classList.toggle("is-gold", data.compGold);
+      if (resultEl && texts[mode]) {
+        resultEl.innerHTML = texts[mode];
       }
-      if (compBar) {
-        compBar.style.width = data.compPct;
-        compBar.classList.toggle("is-gold", data.compGold);
-      }
-      if (attachNote) attachNote.textContent = data.note;
     });
   });
 
-  /* 4. Ledger Archive Renderer */
-  const archiveList = document.getElementById("archiveList");
-  let activeDomain = "all";
-  let activeConf = "all";
+  /* 3. Clean hairline bibliography */
+  const listEl = document.getElementById("archiveList");
+  let activeFilter = "all";
 
-  const renderLedger = () => {
-    if (!archiveList) return;
-    const list = ENTRIES.filter((e) => {
-      const dOk = activeDomain === "all" || e.domain === activeDomain;
-      const cOk = activeConf === "all" || e.confidence === activeConf;
-      return dOk && cOk;
+  const renderBib = () => {
+    if (!listEl) return;
+    const filtered = ENTRIES.filter((e) => {
+      if (activeFilter === "all") return true;
+      if (activeFilter === "verified") return e.confidence === "verified";
+      return e.domain === activeFilter;
     });
 
-    if (list.length === 0) {
-      archiveList.innerHTML = `<p style="color:var(--ink-faded);padding:1.5rem 0;">該当する文献はありません。</p>`;
-      return;
-    }
-
-    archiveList.innerHTML = list
+    listEl.innerHTML = filtered
       .map(
         (e) => `
-      <details class="ledger-item">
+      <details class="bib-item">
         <summary>
-          <span class="ledger-id">${e.id}</span>
-          <span class="ledger-badge ledger-badge--${e.confidence}">${CONF_LABEL[e.confidence] || e.confidence}</span>
-          <span class="ledger-claim">${e.claim}</span>
-          <span class="ledger-toggle" aria-hidden="true">+</span>
+          <div class="bib-meta">
+            <span>${e.id}</span>
+            <span class="bib-conf">${CONF_JP[e.confidence] || e.confidence} · ${e.updated}</span>
+          </div>
+          <div class="bib-claim">${e.claim}</div>
         </summary>
-        <div class="ledger-body">
-          <p><span class="ledger-caveat-tag">限界・注意点</span>${e.caveat}</p>
-          <p class="ledger-source">
-            出典：${e.source}（更新 ${e.updated}）<br />
-            <a href="${e.doi}" target="_blank" rel="noopener noreferrer">${e.doi}</a>
-          </p>
+        <div class="bib-detail">
+          <p><span class="bib-caveat-label">限界</span>${e.caveat}</p>
+          <p>${e.source} — <a href="${e.doi}" target="_blank" rel="noopener noreferrer">${e.doi}</a></p>
         </div>
       </details>
     `
@@ -347,25 +288,15 @@
       .join("");
   };
 
-  document.querySelectorAll("[data-filter-domain]").forEach((btn) => {
+  document.querySelectorAll("[data-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      activeDomain = btn.dataset.filterDomain;
+      activeFilter = btn.dataset.filter;
       document
-        .querySelectorAll("[data-filter-domain]")
+        .querySelectorAll("[data-filter]")
         .forEach((b) => b.classList.toggle("is-active", b === btn));
-      renderLedger();
+      renderBib();
     });
   });
 
-  document.querySelectorAll("[data-filter-conf]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeConf = btn.dataset.filterConf;
-      document
-        .querySelectorAll("[data-filter-conf]")
-        .forEach((b) => b.classList.toggle("is-active", b === btn));
-      renderLedger();
-    });
-  });
-
-  renderLedger();
+  renderBib();
 })();
