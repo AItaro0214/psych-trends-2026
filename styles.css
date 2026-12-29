@@ -321,54 +321,77 @@ code {
   color: var(--parchment-muted);
 }
 
-/* Clean 3-column Table (Playbook: no vertical lines, right-aligned numbers, single emphasis row) */
+/* Clean 3-column Table with subtle grid lines & zebra tint for clear mobile scanning */
 .clean-table {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--font-ui);
-  font-size: 0.83rem;
-  line-height: 1.68;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  border-top: 1px solid rgba(195, 147, 70, 0.34);
+  border-bottom: 1px solid rgba(195, 147, 70, 0.34);
 }
 
 .clean-table th {
   text-align: left;
   font-weight: 500;
-  font-size: 0.76rem;
-  color: var(--dark-muted);
-  padding: 0.5rem 0.6rem 0.55rem 0;
-  border-bottom: 1px solid var(--dark-rule);
+  font-size: 0.78rem;
+  color: #cfc6b5;
+  padding: 0.65rem 0.65rem;
+  background: rgba(195, 147, 70, 0.07);
+  border-bottom: 1px solid rgba(195, 147, 70, 0.3);
+}
+
+.clean-table th + th,
+.clean-table td + td {
+  border-left: 1px solid rgba(232, 225, 212, 0.13);
 }
 
 .clean-table td {
-  padding: 0.75rem 0.6rem 0.75rem 0;
-  border-bottom: 1px solid rgba(232, 225, 212, 0.09);
+  padding: 0.78rem 0.65rem;
+  border-bottom: 1px solid rgba(232, 225, 212, 0.16);
   color: var(--dark-ink);
   vertical-align: top;
+}
+
+.clean-table tbody tr:nth-child(even) td {
+  background: rgba(232, 225, 212, 0.03);
 }
 
 .clean-table .num {
   text-align: right;
   white-space: nowrap;
-  padding-right: 0.9rem;
-  color: var(--dark-muted);
+  color: #cfc6b5;
 }
 
 .clean-table tr.is-emphasis td {
-  color: var(--brass);
+  color: #e2b467;
+  background: rgba(195, 147, 70, 0.1);
 }
 
 .clean-table tr.is-emphasis td.num {
-  color: var(--brass);
+  color: #e2b467;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
+  .figure-block {
+    margin-left: -0.65rem;
+    margin-right: -0.65rem;
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+  }
+
   .clean-table {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
+  }
+
+  .clean-table th,
+  .clean-table td {
+    padding: 0.68rem 0.48rem;
   }
 
   .clean-table .num {
     white-space: normal;
-    padding-right: 0.5rem;
   }
 }
 
