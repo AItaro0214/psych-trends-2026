@@ -1,45 +1,34 @@
 /* ==========================================================================
-   Illuminated Dark Academia Folio — Design System (v2: Anti-Slop Edition)
-   - Alternates Deep Leather Folio (#040B07) & Warm Parchment Tip-in (#EFE6D5)
-   - Authentic Japanese book typography (Zen Old Mincho + vertical pillars +
-     drop caps + Cormorant Garamond numerals + Zen Kaku Gothic UI)
-   - Engraved museum plates, brass corner flourishes, wax seal & dust motes
+   Illuminated Dark Academia Folio — Mobile-Safe Responsive Design System
    ========================================================================== */
 
 :root {
-  /* Dark leather palette (Playbook #022 Dark Academia) */
   --leather-abyss: #020905;
   --leather-base: #060f0a;
   --leather-raised: #0c1912;
   --leather-deep: #09120d;
 
-  /* Brass & Gold leaf */
   --brass-dark: #614c22;
   --brass-mid: #8e7139;
   --brass-gold: #c39346;
   --brass-bright: #ddb169;
 
-  /* Parchment tip-in sheet */
   --parchment-bg: #efe6d5;
   --parchment-card: #f6efe1;
   --parchment-ink: #1e1812;
   --parchment-sub: #4f4437;
   --parchment-rule: rgba(97, 76, 34, 0.28);
 
-  /* Ink on dark */
   --ink-ivory: #ede6d8;
   --ink-warm: #bfb6a4;
   --ink-faded: #8a8171;
 
-  /* Wax seal crimson */
   --wax-crimson: #8f3529;
   --wax-soft: #cf7263;
 
-  /* Rules */
   --rule-brass: rgba(195, 147, 70, 0.28);
-  --rule-faint: rgba(237, 230, 216, 0.11);
+  --rule-faint: rgba(237, 230, 216, 0.12);
 
-  /* Fonts */
   --font-serif: "Zen Old Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-ui: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
@@ -56,6 +45,7 @@ html {
   background-color: var(--leather-abyss);
   color: var(--ink-ivory);
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -63,21 +53,24 @@ body {
   font-family: var(--font-serif);
   background-color: var(--leather-base);
   color: var(--ink-ivory);
-  line-height: 1.95;
+  line-height: 1.92;
   -webkit-font-smoothing: antialiased;
   line-break: strict;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* --------------------------------------------------------------------------
-   Optical Atmosphere: Leather Grain, Vignette & Soft Floating Dust Motes
-   -------------------------------------------------------------------------- */
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Atmosphere */
 .atmo-grain {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 90;
-  opacity: 0.04;
+  opacity: 0.038;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
@@ -86,10 +79,9 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 89;
-  background: radial-gradient(ellipse at 50% 35%, transparent 50%, rgba(2, 9, 5, 0.62) 100%);
+  background: radial-gradient(ellipse at 50% 35%, transparent 52%, rgba(2, 9, 5, 0.58) 100%);
 }
 
-/* Subtle library dust motes catching light (Playbook: パーティクル) */
 .atmo-motes {
   position: fixed;
   inset: 0;
@@ -103,22 +95,21 @@ body {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(221, 177, 105, 0.55) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(221, 177, 105, 0.5) 0%, transparent 70%);
   animation: drift 18s ease-in-out infinite;
 }
 
-.mote--1 { top: 18%; left: 14%; animation-delay: 0s; }
-.mote--2 { top: 42%; left: 82%; width: 4px; height: 4px; animation-delay: -4s; }
-.mote--3 { top: 68%; left: 26%; animation-delay: -8s; }
-.mote--4 { top: 28%; left: 64%; width: 2.5px; height: 2.5px; animation-delay: -12s; }
-.mote--5 { top: 82%; left: 74%; animation-delay: -15s; }
+.mote--1 { top: 18%; left: 14%; }
+.mote--2 { top: 44%; left: 82%; width: 4px; height: 4px; animation-delay: -5s; }
+.mote--3 { top: 70%; left: 24%; animation-delay: -10s; }
+.mote--4 { top: 28%; left: 66%; animation-delay: -14s; }
 
 @keyframes drift {
   0%, 100% { transform: translate(0, 0); opacity: 0.25; }
-  50% { transform: translate(12px, -24px); opacity: 0.65; }
+  50% { transform: translate(10px, -20px); opacity: 0.65; }
 }
 
-/* Reading Progress Bookmark Line */
+/* Progress bar */
 .bookmark-bar {
   position: fixed;
   top: 0;
@@ -139,11 +130,11 @@ body {
 code {
   font-family: var(--font-ui);
   font-size: 0.8em;
-  letter-spacing: 0.02em;
-  padding: 0.08em 0.38em;
+  padding: 0.08em 0.35em;
   border-radius: 2px;
-  background: rgba(195, 147, 70, 0.12);
+  background: rgba(195, 147, 70, 0.13);
   color: var(--brass-bright);
+  word-break: break-all;
 }
 
 .folio-section--parchment code {
@@ -156,20 +147,21 @@ a {
   text-decoration: underline;
   text-decoration-color: rgba(195, 147, 70, 0.45);
   text-underline-offset: 0.22em;
+  word-break: break-word;
 }
 
 /* --------------------------------------------------------------------------
-   Floating Folio Navigation (Desktop left bookmark / Mobile bottom ribbon)
+   Navigation (Desktop left bookmark / Mobile bottom bar)
    -------------------------------------------------------------------------- */
 .folio-nav {
   position: fixed;
-  left: 20px;
+  left: 18px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 100;
-  width: 146px;
-  padding: 1.1rem 0.9rem;
-  background: rgba(4, 11, 7, 0.88);
+  width: 138px;
+  padding: 1rem 0.85rem;
+  background: rgba(4, 11, 7, 0.9);
   border: 1px solid var(--rule-brass);
   backdrop-filter: blur(8px);
 }
@@ -177,16 +169,16 @@ a {
 .folio-nav__crest {
   display: flex;
   align-items: baseline;
-  gap: 0.45rem;
-  padding-bottom: 0.7rem;
-  margin-bottom: 0.7rem;
+  gap: 0.4rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.65rem;
   border-bottom: 1px solid var(--rule-brass);
 }
 
 .folio-nav__roman {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   color: var(--brass-gold);
   line-height: 1;
 }
@@ -194,7 +186,7 @@ a {
 .folio-nav__label {
   font-family: var(--font-ui);
   font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--ink-faded);
 }
 
@@ -207,40 +199,33 @@ a {
 .folio-nav__link {
   display: flex;
   align-items: baseline;
-  gap: 0.55rem;
-  padding: 0.42rem 0.35rem;
+  gap: 0.5rem;
+  padding: 0.4rem 0.3rem;
   text-decoration: none;
   color: var(--ink-faded);
   font-size: 0.82rem;
   border-left: 2px solid transparent;
-  transition: color 0.18s ease, border-color 0.18s ease;
-}
-
-.folio-nav__link:hover {
-  color: var(--ink-ivory);
 }
 
 .folio-nav__link.is-active {
   color: var(--brass-bright);
   border-left-color: var(--brass-gold);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .fn-num {
-  font-family: var(--font-serif);
-  font-size: 0.76rem;
   color: var(--brass-mid);
+  font-size: 0.78rem;
 }
 
 /* --------------------------------------------------------------------------
-   Frontispiece / Illuminated Cover
+   Frontispiece / Cover
    -------------------------------------------------------------------------- */
 .frontispiece {
   position: relative;
-  padding: 3.5rem 1.5rem 4.5rem;
+  padding: 3rem 1.5rem 4rem;
   background:
     radial-gradient(ellipse at 72% 24%, rgba(195, 147, 70, 0.12) 0%, transparent 56%),
-    radial-gradient(ellipse at 18% 84%, rgba(28, 52, 37, 0.25) 0%, transparent 55%),
     var(--leather-abyss);
   border-bottom: 1px solid var(--rule-brass);
 }
@@ -254,19 +239,18 @@ a {
 
 .frontispiece__frame {
   position: relative;
-  max-width: 1020px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: clamp(2rem, 4.5vw, 3.8rem);
+  padding: clamp(1.8rem, 4.5vw, 3.6rem);
   border: 1px solid var(--rule-brass);
-  background: linear-gradient(180deg, rgba(9, 19, 13, 0.86) 0%, rgba(4, 10, 7, 0.94) 100%);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  background: linear-gradient(180deg, rgba(9, 19, 13, 0.9) 0%, rgba(4, 10, 7, 0.96) 100%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
 }
 
-/* Brass corner flourishes */
 .corner {
   position: absolute;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   color: var(--brass-gold);
   pointer-events: none;
 }
@@ -279,19 +263,18 @@ a {
 .frontispiece__grid {
   display: grid;
   grid-template-columns: auto 1.15fr 0.85fr;
-  gap: clamp(1.5rem, 3.5vw, 2.8rem);
+  gap: clamp(1.4rem, 3.2vw, 2.6rem);
   align-items: center;
 }
 
-/* Japanese vertical book pillar */
 .vertical-pillar {
   writing-mode: vertical-rl;
   text-orientation: upright;
   margin: 0;
-  padding-right: 1rem;
+  padding-right: 0.9rem;
   border-right: 1px solid var(--rule-brass);
-  font-size: 0.78rem;
-  letter-spacing: 0.24em;
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
   color: var(--brass-gold);
   opacity: 0.88;
   align-self: stretch;
@@ -300,30 +283,30 @@ a {
 }
 
 .edition-mark {
-  margin: 0 0 1.2rem;
-  font-size: 0.84rem;
+  margin: 0 0 1rem;
+  font-size: 0.82rem;
   color: var(--brass-gold);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .edition-mark em {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-style: italic;
 }
 
 .frontispiece__title {
-  margin: 0 0 1.4rem;
-  font-size: clamp(2.15rem, 4.4vw, 3.3rem);
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.9rem, 4.4vw, 3.2rem);
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.3;
   letter-spacing: -0.02em;
   color: var(--ink-ivory);
 }
 
 .frontispiece__year {
   display: inline-block;
-  margin-left: 0.35em;
+  margin-left: 0.3em;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
@@ -331,36 +314,35 @@ a {
 }
 
 .frontispiece__lead {
-  margin: 0 0 1.8rem;
-  font-size: 0.96rem;
-  line-height: 1.95;
+  margin: 0 0 1.6rem;
+  font-size: 0.95rem;
+  line-height: 1.9;
   color: var(--ink-warm);
 }
 
 .frontispiece__lead strong {
   color: var(--ink-ivory);
-  font-weight: 700;
 }
 
 .wax-seal-row {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.15rem;
+  gap: 0.9rem;
+  padding: 0.95rem 1.05rem;
   background: rgba(195, 147, 70, 0.06);
   border: 1px solid var(--rule-brass);
 }
 
 .wax-seal {
-  flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
 }
 
 .wax-seal-caption {
   margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.75;
+  font-size: 0.85rem;
+  line-height: 1.72;
   color: var(--ink-ivory);
 }
 
@@ -371,17 +353,16 @@ a {
 
 .engraving-svg {
   width: 100%;
-  max-width: 340px;
+  max-width: 310px;
   height: auto;
   display: block;
   margin: 0 auto;
 }
 
 .plate-sign {
-  margin-top: 0.65rem;
-  font-size: 0.76rem;
+  margin-top: 0.5rem;
+  font-size: 0.74rem;
   color: var(--ink-faded);
-  letter-spacing: 0.06em;
 }
 
 .plate-sign em {
@@ -389,29 +370,24 @@ a {
   color: var(--brass-gold);
 }
 
-/* Monumental Brass Plaques */
 .plaque-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-top: 2.6rem;
-  padding-top: 2rem;
+  gap: 1.2rem;
+  margin-top: 2.2rem;
+  padding-top: 1.75rem;
   border-top: 1px solid var(--rule-brass);
 }
 
-.plaque {
-  padding: 0.25rem 0.75rem 0.25rem 0;
-}
-
 .plaque + .plaque {
-  padding-left: 1.25rem;
+  padding-left: 1.2rem;
   border-left: 1px solid var(--rule-faint);
 }
 
 .plaque__num {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 3.6vw, 2.9rem);
+  font-size: clamp(2.1rem, 3.6vw, 2.8rem);
   font-weight: 500;
   line-height: 1;
   color: var(--ink-ivory);
@@ -426,63 +402,51 @@ a {
   font-family: var(--font-ui);
   font-size: 0.72rem;
   color: var(--brass-mid);
-  margin: 0.35rem 0 0.55rem;
-  letter-spacing: 0.04em;
+  margin: 0.35rem 0 0.45rem;
 }
 
 .plaque__desc {
   margin: 0;
   font-size: 0.82rem;
-  line-height: 1.68;
+  line-height: 1.65;
   color: var(--ink-warm);
 }
 
 /* --------------------------------------------------------------------------
-   Sections & Containers (Dark Leather vs Warm Parchment Tip-in)
+   Sections & Typography
    -------------------------------------------------------------------------- */
 .folio-section {
   position: relative;
-  padding: 4.5rem 1.5rem;
-  scroll-margin-top: 1rem;
+  padding: 4.2rem 1.5rem;
+  scroll-margin-top: 0.75rem;
 }
 
 .folio-section--dark {
-  background:
-    radial-gradient(ellipse at 12% 18%, rgba(195, 147, 70, 0.06) 0%, transparent 48%),
-    var(--leather-base);
+  background: var(--leather-base);
 }
 
 .folio-section--deep {
-  background:
-    radial-gradient(ellipse at 85% 20%, rgba(143, 53, 41, 0.08) 0%, transparent 50%),
-    var(--leather-deep);
+  background: var(--leather-deep);
 }
 
 .folio-section--archive {
   background: var(--leather-abyss);
   border-top: 1px solid var(--rule-brass);
-  padding-bottom: 6.5rem;
+  padding-bottom: 7rem;
 }
 
-/* Warm Parchment Tip-in Sheet (抜き刷り) */
 .folio-section--parchment {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 250, 240, 0.55) 0%, transparent 65%),
-    var(--parchment-bg);
+  background: var(--parchment-bg);
   color: var(--parchment-ink);
-  box-shadow: inset 0 22px 34px -22px rgba(2, 9, 5, 0.55), inset 0 -22px 34px -22px rgba(2, 9, 5, 0.55);
+  box-shadow: inset 0 20px 30px -20px rgba(2, 9, 5, 0.55), inset 0 -20px 30px -20px rgba(2, 9, 5, 0.55);
 }
 
 .parchment-edge {
   position: absolute;
   left: 0;
   right: 0;
-  height: 6px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--brass-dark) 0 18px,
-    transparent 18px 22px
-  );
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--brass-dark) 0 16px, transparent 16px 20px);
   opacity: 0.45;
 }
 
@@ -494,14 +458,13 @@ a {
   margin: 0 auto;
 }
 
-/* Chapter Opener with Japanese Vertical Pillar */
 .chapter-opener {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 1.5rem;
-  margin-bottom: 2.2rem;
-  padding-bottom: 1.35rem;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.2rem;
   border-bottom: 1px solid var(--rule-brass);
 }
 
@@ -511,10 +474,10 @@ a {
 
 .chapter-kicker {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--brass-gold);
-  letter-spacing: 0.1em;
-  margin-bottom: 0.45rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
 }
 
 .chapter-kicker--ink {
@@ -523,9 +486,9 @@ a {
 
 .chapter-title {
   margin: 0;
-  font-size: clamp(1.65rem, 3.6vw, 2.3rem);
+  font-size: clamp(1.55rem, 3.6vw, 2.25rem);
   font-weight: 700;
-  line-height: 1.32;
+  line-height: 1.34;
   letter-spacing: -0.02em;
   color: var(--ink-ivory);
 }
@@ -539,10 +502,10 @@ a {
   text-orientation: upright;
   margin: 0;
   font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   color: var(--ink-faded);
   border-left: 1px solid var(--rule-brass);
-  padding-left: 0.65rem;
+  padding-left: 0.6rem;
   flex-shrink: 0;
 }
 
@@ -551,51 +514,10 @@ a {
   border-left-color: var(--parchment-rule);
 }
 
-/* --------------------------------------------------------------------------
-   Editorial Plates (Engraving Diagrams)
-   -------------------------------------------------------------------------- */
-.editorial-plate {
-  margin: 0 0 2.4rem;
-}
-
-.editorial-plate__art {
-  overflow-x: auto;
-}
-
-.plate-svg {
-  width: 100%;
-  min-width: 560px;
-  height: auto;
-  display: block;
-}
-
-.editorial-plate__caption {
-  margin: 0.85rem 0 0;
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-  line-height: 1.75;
-  color: var(--ink-faded);
-}
-
-.editorial-plate__caption strong {
-  color: var(--brass-gold);
-}
-
-.editorial-plate__caption--ink {
-  color: var(--parchment-sub);
-}
-
-.editorial-plate__caption--ink strong {
-  color: var(--parchment-ink);
-}
-
-/* --------------------------------------------------------------------------
-   Prose & Drop Caps
-   -------------------------------------------------------------------------- */
 .prose p {
-  margin: 0 0 1.45rem;
-  font-size: 1rem;
-  line-height: 1.98;
+  margin: 0 0 1.4rem;
+  font-size: 0.98rem;
+  line-height: 1.95;
   color: var(--ink-ivory);
 }
 
@@ -603,60 +525,236 @@ a {
   color: var(--parchment-ink);
 }
 
-.dropcap::first-letter {
-  float: left;
-  font-size: 3.1rem;
-  line-height: 0.92;
-  padding: 0.12rem 0.55rem 0.1rem 0;
+/* Mobile-safe editorial lead-in (replaces buggy float ::first-letter) */
+.init-lead {
   font-weight: 700;
-  color: var(--brass-gold);
+  color: var(--brass-bright);
+  border-bottom: 1px solid rgba(195, 147, 70, 0.45);
+  padding-bottom: 0.05em;
 }
 
-.dropcap--ink::first-letter {
+.init-lead--ink {
   color: var(--wax-crimson);
+  border-bottom-color: rgba(143, 53, 41, 0.4);
 }
 
-/* Fleuron ornament divider */
 .fleuron {
   display: flex;
   justify-content: center;
-  margin-top: 3.2rem;
+  margin-top: 3rem;
   color: var(--brass-gold);
 }
 
 .fleuron svg {
-  width: 220px;
-  height: 26px;
+  width: 200px;
+  height: 24px;
 }
 
 /* --------------------------------------------------------------------------
-   Tables (Chapter I)
+   Responsive Editorial Plates (Zero horizontal overflow on mobile!)
+   -------------------------------------------------------------------------- */
+.plate-card {
+  margin: 0 0 2.2rem;
+  background: var(--leather-raised);
+  border: 1px solid var(--rule-brass);
+  padding: 1.25rem;
+}
+
+.plate-card--parchment {
+  background: var(--parchment-card);
+  border-color: var(--parchment-rule);
+}
+
+.plate-card__visual {
+  width: 100%;
+}
+
+.art-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.plate-card__legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-faint);
+}
+
+.legend-col {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--ink-warm);
+}
+
+.legend-tag {
+  display: block;
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: var(--ink-ivory);
+  margin-bottom: 0.3rem;
+}
+
+.legend-col--crimson .legend-tag { color: var(--wax-soft); }
+.legend-col--gold .legend-tag { color: var(--brass-bright); }
+
+.legend-col p {
+  margin: 0;
+}
+
+.legend-col ul {
+  margin: 0;
+  padding-left: 1.05rem;
+}
+
+.legend-col li + li {
+  margin-top: 0.2rem;
+}
+
+.plate-card__cap {
+  margin: 1rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rule-faint);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.72;
+  color: var(--ink-faded);
+}
+
+.plate-card__cap strong {
+  color: var(--brass-gold);
+}
+
+.plate-card__cap--ink {
+  border-top-color: var(--parchment-rule);
+  color: var(--parchment-sub);
+}
+
+.plate-card__cap--ink strong {
+  color: var(--parchment-ink);
+}
+
+/* Plate II: Scale + Responsive Effect Bars */
+.plate-two-part {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.scale-box {
+  text-align: center;
+  padding: 0.75rem;
+  background: rgba(97, 76, 34, 0.06);
+  border: 1px solid var(--parchment-rule);
+}
+
+.art-svg--scale {
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.scale-stat {
+  margin: 0.5rem 0 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  color: var(--wax-crimson);
+}
+
+.scale-sub {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: var(--parchment-sub);
+}
+
+.effect-bars__head {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--parchment-sub);
+}
+
+.ebar + .ebar {
+  margin-top: 0.9rem;
+}
+
+.ebar__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  margin-bottom: 0.3rem;
+  color: var(--parchment-ink);
+}
+
+.ebar__meta strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.ebar.is-highlight .ebar__meta {
+  font-weight: 700;
+  color: #6b4514;
+}
+
+.ebar__track {
+  height: 10px;
+  background: rgba(97, 76, 34, 0.12);
+}
+
+.ebar__track span {
+  display: block;
+  height: 100%;
+  background: #5a4e3f;
+}
+
+.ebar.is-highlight .ebar__track span {
+  background: #966120;
+}
+
+.ebar.is-muted .ebar__track span {
+  background: #a59988;
+}
+
+.effect-bars__note {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  color: var(--parchment-sub);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Academic Table (Stacks cleanly on mobile!)
    -------------------------------------------------------------------------- */
 .table-card {
-  margin: 2.2rem 0;
-  padding: 1.6rem 1.5rem;
+  margin: 2rem 0;
+  padding: 1.4rem 1.35rem;
   background: var(--leather-raised);
   border-top: 2px solid var(--brass-gold);
   border-bottom: 1px solid var(--rule-brass);
 }
 
 .table-card__title {
-  margin: 0 0 1.2rem;
-  font-size: 1.06rem;
+  margin: 0 0 1.1rem;
+  font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.55;
   color: var(--ink-ivory);
-}
-
-.table-scroll {
-  overflow-x: auto;
 }
 
 .folio-table {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--font-ui);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
 }
 
 .folio-table th {
@@ -664,12 +762,12 @@ a {
   font-size: 0.74rem;
   font-weight: 500;
   color: var(--ink-faded);
-  padding: 0.6rem 0.75rem 0.6rem 0;
+  padding: 0.55rem 0.65rem 0.55rem 0;
   border-bottom: 1px solid var(--brass-dark);
 }
 
 .folio-table td {
-  padding: 0.88rem 0.75rem 0.88rem 0;
+  padding: 0.82rem 0.65rem 0.82rem 0;
   border-bottom: 1px solid var(--rule-faint);
   color: var(--ink-warm);
   vertical-align: top;
@@ -678,7 +776,6 @@ a {
 .folio-table .t-num {
   text-align: right;
   white-space: nowrap;
-  padding-right: 1rem;
 }
 
 .folio-table tr.is-focus-row {
@@ -690,7 +787,7 @@ a {
 }
 
 .folio-table tr.is-focus-row td:first-child {
-  padding-left: 0.65rem;
+  padding-left: 0.6rem;
   border-left: 2px solid var(--brass-gold);
 }
 
@@ -705,25 +802,6 @@ a {
   color: var(--brass-bright);
 }
 
-.t-bar {
-  display: block;
-  width: 72px;
-  height: 4px;
-  margin-left: auto;
-  margin-top: 0.3rem;
-  background: rgba(237, 230, 216, 0.12);
-}
-
-.t-bar span {
-  display: block;
-  height: 100%;
-  background: rgba(237, 230, 216, 0.5);
-}
-
-.t-bar span.is-gold {
-  background: var(--brass-gold);
-}
-
 .table-card__note {
   margin: 1rem 0 0;
   font-family: var(--font-ui);
@@ -732,18 +810,16 @@ a {
   color: var(--ink-faded);
 }
 
-/* --------------------------------------------------------------------------
-   Parchment Notes (Chapter II)
-   -------------------------------------------------------------------------- */
+/* Parchment Notes */
 .parchment-notes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.35rem;
-  margin-top: 2rem;
+  gap: 1.25rem;
+  margin-top: 1.8rem;
 }
 
 .p-note {
-  padding: 1.35rem 1.45rem;
+  padding: 1.3rem 1.35rem;
   background: var(--parchment-card);
   border: 1px solid var(--parchment-rule);
   border-top: 3px solid #7c541d;
@@ -754,39 +830,37 @@ a {
 }
 
 .p-note__title {
-  margin: 0 0 0.65rem;
-  font-size: 1rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--parchment-ink);
 }
 
 .p-note p {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.82;
+  font-size: 0.87rem;
+  line-height: 1.8;
   color: var(--parchment-sub);
 }
 
-/* --------------------------------------------------------------------------
-   Chapter III: Interactive Brass Box & Vintage Chart Slips
-   -------------------------------------------------------------------------- */
+/* Chapter III: Interactive Box & Vintage Slips */
 .brass-box {
-  margin: 2.2rem 0;
-  padding: 1.6rem 1.5rem;
+  margin: 2rem 0;
+  padding: 1.4rem 1.35rem;
   background: var(--leather-raised);
   border: 1px solid var(--rule-brass);
 }
 
 .brass-box__title {
-  margin: 0 0 0.45rem;
-  font-size: 1.12rem;
+  margin: 0 0 0.4rem;
+  font-size: 1.06rem;
   color: var(--ink-ivory);
 }
 
 .brass-box__sub {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.1rem;
   font-family: var(--font-ui);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--ink-faded);
 }
 
@@ -794,7 +868,7 @@ a {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--brass-dark);
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.2rem;
   background: var(--leather-abyss);
 }
 
@@ -804,10 +878,9 @@ a {
   background: transparent;
   color: var(--ink-warm);
   font-family: var(--font-ui);
-  font-size: 0.84rem;
-  padding: 0.72rem 0.75rem;
+  font-size: 0.82rem;
+  padding: 0.7rem 0.5rem;
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .tab-switch__btn + .tab-switch__btn {
@@ -821,21 +894,17 @@ a {
 }
 
 .meter-item + .meter-item {
-  margin-top: 1.05rem;
+  margin-top: 1rem;
 }
 
 .meter-item__head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 0.75rem;
+  gap: 0.35rem 0.75rem;
   font-family: var(--font-ui);
-  font-size: 0.84rem;
-  margin-bottom: 0.4rem;
-}
-
-.meter-val {
-  color: var(--ink-ivory);
+  font-size: 0.82rem;
+  margin-bottom: 0.35rem;
 }
 
 .meter-val.is-gold {
@@ -850,7 +919,7 @@ a {
 .meter-fill {
   height: 100%;
   background: rgba(237, 230, 216, 0.42);
-  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+  transition: width 0.32s ease, background-color 0.25s ease;
 }
 
 .meter-fill.is-gold {
@@ -858,96 +927,81 @@ a {
 }
 
 .meter-explain {
-  margin: 1.15rem 0 0;
-  padding-top: 0.95rem;
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
   border-top: 1px solid var(--rule-faint);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   line-height: 1.8;
   color: var(--ink-warm);
 }
 
-/* Vintage Medical Chart Slips (Parchment inserts inside dark chapter) */
 .slip-comparison {
-  margin: 2.6rem 0;
+  margin: 2.2rem 0;
 }
 
 .slip-comparison__lead {
-  margin: 0 0 1.1rem;
+  margin: 0 0 1rem;
   font-size: 0.94rem;
-  color: var(--ink-ivory);
 }
 
 .slip-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1.2rem;
 }
 
 .vintage-slip {
   background: var(--parchment-bg);
   color: var(--parchment-ink);
-  padding: 1.45rem 1.4rem;
+  padding: 1.3rem 1.25rem;
   border: 1px solid rgba(97, 76, 34, 0.35);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
 }
 
-.vintage-slip--before {
-  border-top: 4px solid var(--wax-crimson);
-}
-
-.vintage-slip--after {
-  border-top: 4px solid #8e5b1e;
-}
+.vintage-slip--before { border-top: 4px solid var(--wax-crimson); }
+.vintage-slip--after { border-top: 4px solid #8e5b1e; }
 
 .slip-stamp {
   display: inline-block;
   font-family: var(--font-ui);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 0.16rem 0.55rem;
+  padding: 0.14rem 0.5rem;
   border: 1px solid currentColor;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
 }
 
 .slip-stamp--crimson { color: var(--wax-crimson); }
 .slip-stamp--gold { color: #7c541d; }
 
 .slip-text {
-  margin: 0 0 0.95rem;
-  padding: 0.75rem 0.9rem;
+  margin: 0 0 0.85rem;
+  padding: 0.7rem 0.85rem;
   background: rgba(97, 76, 34, 0.08);
   border-left: 2px solid #8c7348;
-  font-size: 0.92rem;
-  line-height: 1.75;
+  font-size: 0.9rem;
+  line-height: 1.72;
 }
 
 .slip-list {
   margin: 0;
   padding-left: 1.15rem;
   font-family: var(--font-ui);
-  font-size: 0.83rem;
-  line-height: 1.75;
+  font-size: 0.82rem;
+  line-height: 1.72;
   color: var(--parchment-sub);
 }
 
-.slip-list li + li {
-  margin-top: 0.3rem;
-}
-
-/* --------------------------------------------------------------------------
-   Chapter IV: Mechanism Ribbon & Dual Essays
-   -------------------------------------------------------------------------- */
+/* Chapter IV */
 .mechanism-ribbon {
   display: grid;
   grid-template-columns: 1fr auto 1fr auto 1fr;
   gap: 0.75rem;
   align-items: stretch;
-  margin: 2rem 0 2.4rem;
+  margin: 1.8rem 0 2.2rem;
 }
 
 .mech-step {
-  padding: 1.2rem 1.15rem;
+  padding: 1.15rem;
   background: var(--leather-raised);
   border: 1px solid var(--rule-faint);
 }
@@ -965,9 +1019,8 @@ a {
 }
 
 .mech-step h4 {
-  margin: 0.25rem 0 0.45rem;
-  font-size: 1rem;
-  color: var(--ink-ivory);
+  margin: 0.2rem 0 0.4rem;
+  font-size: 0.98rem;
 }
 
 .mech-step p {
@@ -983,28 +1036,27 @@ a {
   align-items: center;
   justify-content: center;
   color: var(--brass-mid);
-  font-size: 1.25rem;
+  transform: rotate(-90deg);
 }
 
 .dual-essays {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.6rem;
+  gap: 1.5rem;
 }
 
 .essay-column {
-  padding-top: 1.2rem;
+  padding-top: 1.1rem;
   border-top: 1px solid var(--rule-brass);
 }
 
 .essay-column h3 {
-  margin: 0 0 0.35rem;
-  font-size: 1.16rem;
-  color: var(--ink-ivory);
+  margin: 0 0 0.3rem;
+  font-size: 1.12rem;
 }
 
 .essay-ref {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.7rem;
   font-family: var(--font-ui);
   font-size: 0.76rem;
   color: var(--brass-gold);
@@ -1012,28 +1064,26 @@ a {
 
 .essay-column p:last-child {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.88;
+  font-size: 0.9rem;
+  line-height: 1.85;
   color: var(--ink-warm);
 }
 
-/* --------------------------------------------------------------------------
-   Chapter V: Ledger Archive
-   -------------------------------------------------------------------------- */
+/* Archive */
 .archive-intro {
-  margin: 0 0 1.4rem;
-  font-size: 0.92rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
   color: var(--ink-warm);
 }
 
 .filter-shelf {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem 1.8rem;
-  padding: 1rem 0 1.25rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 0 1.2rem;
   border-top: 1px solid var(--rule-brass);
   border-bottom: 1px solid var(--rule-brass);
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.1rem;
 }
 
 .filter-row {
@@ -1047,7 +1097,7 @@ a {
   font-family: var(--font-ui);
   font-size: 0.74rem;
   color: var(--ink-faded);
-  margin-right: 0.35rem;
+  min-width: 2.6em;
 }
 
 .f-btn {
@@ -1056,15 +1106,9 @@ a {
   background: transparent;
   color: var(--ink-warm);
   font-family: var(--font-ui);
-  font-size: 0.78rem;
-  padding: 0.36rem 0.78rem;
+  font-size: 0.76rem;
+  padding: 0.36rem 0.72rem;
   cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.f-btn:hover {
-  border-color: var(--brass-mid);
-  color: var(--ink-ivory);
 }
 
 .f-btn.is-active {
@@ -1081,10 +1125,10 @@ a {
 .ledger-item summary {
   list-style: none;
   display: grid;
-  grid-template-columns: 140px 84px 1fr 20px;
-  gap: 0.75rem;
+  grid-template-columns: 140px 76px 1fr 20px;
+  gap: 0.7rem;
   align-items: baseline;
-  padding: 1rem 0.25rem;
+  padding: 0.95rem 0.2rem;
   cursor: pointer;
 }
 
@@ -1101,24 +1145,17 @@ a {
 .ledger-badge {
   font-family: var(--font-ui);
   font-size: 0.7rem;
-  padding: 0.12rem 0.4rem;
+  padding: 0.12rem 0.38rem;
   border: 1px solid var(--rule-faint);
   text-align: center;
   color: var(--ink-warm);
 }
 
-.ledger-badge--verified {
-  border-color: var(--brass-gold);
-  color: var(--brass-bright);
-}
-
-.ledger-badge--hypothesis {
-  border-color: rgba(207, 114, 99, 0.55);
-  color: var(--wax-soft);
-}
+.ledger-badge--verified { border-color: var(--brass-gold); color: var(--brass-bright); }
+.ledger-badge--hypothesis { border-color: rgba(207, 114, 99, 0.55); color: var(--wax-soft); }
 
 .ledger-claim {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.72;
   color: var(--ink-ivory);
 }
@@ -1136,8 +1173,8 @@ a {
 }
 
 .ledger-body {
-  padding: 0.2rem 0.5rem 1.25rem 1.1rem;
-  margin: 0 0 0.85rem 0.35rem;
+  padding: 0.2rem 0.4rem 1.2rem 1rem;
+  margin: 0 0 0.8rem 0.25rem;
   border-left: 2px solid var(--brass-dark);
 }
 
@@ -1152,46 +1189,46 @@ a {
 .ledger-caveat-tag {
   color: var(--wax-soft);
   font-weight: 700;
-  margin-right: 0.45rem;
+  margin-right: 0.4rem;
 }
 
 .ledger-source {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--ink-faded);
 }
 
 /* Colophon */
 .book-colophon {
-  margin-top: 3.5rem;
-  padding-top: 2rem;
+  margin-top: 3rem;
+  padding-top: 1.8rem;
   border-top: 1px solid var(--rule-brass);
   display: flex;
-  gap: 1.2rem;
+  gap: 1rem;
   align-items: flex-start;
 }
 
 .colophon-seal {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
 }
 
 .colophon-title {
-  margin: 0 0 0.4rem;
-  font-size: 0.9rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.88rem;
   color: var(--brass-gold);
 }
 
 .colophon-desc {
   margin: 0;
   font-family: var(--font-ui);
-  font-size: 0.78rem;
-  line-height: 1.8;
+  font-size: 0.76rem;
+  line-height: 1.78;
   color: var(--ink-faded);
 }
 
 /* --------------------------------------------------------------------------
-   Mobile-First Polish (Smartphone Reading Experience)
+   Mobile & Tablet Breakpoints (Zero Overflow, Clean Stack)
    -------------------------------------------------------------------------- */
 @media (max-width: 1180px) {
   .folio-nav {
@@ -1202,12 +1239,11 @@ a {
     bottom: 0;
     transform: none;
     width: 100%;
-    padding: 0.4rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.38rem 0.25rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
     border: 0;
     border-top: 1px solid var(--rule-brass);
-    background: rgba(4, 11, 7, 0.95);
+    background: rgba(4, 11, 7, 0.96);
     display: flex;
-    align-items: center;
     justify-content: center;
   }
 
@@ -1218,18 +1254,18 @@ a {
   .folio-nav__list {
     display: flex;
     width: 100%;
-    max-width: 560px;
+    max-width: 540px;
     justify-content: space-around;
   }
 
   .folio-nav__link {
     flex-direction: column;
     align-items: center;
-    gap: 0.12rem;
-    padding: 0.3rem 0.35rem;
+    gap: 0.08rem;
+    padding: 0.28rem 0.25rem;
     border-left: 0;
     border-top: 2px solid transparent;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
   }
 
   .folio-nav__link.is-active {
@@ -1238,35 +1274,32 @@ a {
   }
 
   .fn-num {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 780px) {
   .frontispiece {
-    padding: 1.4rem 0.9rem 2.6rem;
+    padding: 1.1rem 0.85rem 2.2rem;
   }
 
   .frontispiece__frame {
-    padding: 2.1rem 1.25rem 1.8rem;
+    padding: 1.9rem 1.1rem 1.6rem;
   }
 
   .corner {
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
   }
 
   .frontispiece__grid {
     grid-template-columns: 1fr;
-    gap: 1.6rem;
+    gap: 1.35rem;
   }
 
-  .vertical-pillar {
-    writing-mode: horizontal-tb;
-    padding: 0 0 0.7rem;
-    border-right: 0;
-    border-bottom: 1px solid var(--rule-brass);
-    letter-spacing: 0.16em;
+  .vertical-pillar,
+  .chapter-vertical {
+    display: none;
   }
 
   .frontispiece__plate {
@@ -1274,48 +1307,91 @@ a {
   }
 
   .engraving-svg {
-    max-width: 240px;
+    max-width: 210px;
+  }
+
+  .wax-seal-row {
+    align-items: flex-start;
   }
 
   .plaque-strip,
+  .plate-card__legend,
+  .plate-two-part,
   .parchment-notes,
   .slip-grid,
-  .dual-essays {
+  .dual-essays,
+  .mechanism-ribbon {
     grid-template-columns: 1fr;
   }
 
   .plaque + .plaque {
     padding-left: 0;
-    padding-top: 1.1rem;
+    padding-top: 1rem;
     border-left: 0;
     border-top: 1px solid var(--rule-faint);
   }
 
-  .folio-section {
-    padding: 3.2rem 1.2rem;
-  }
-
-  .chapter-opener {
-    gap: 0.85rem;
-  }
-
-  .chapter-vertical {
-    font-size: 0.66rem;
-    letter-spacing: 0.16em;
-  }
-
-  .mechanism-ribbon {
-    grid-template-columns: 1fr;
-  }
-
   .mech-sep {
-    transform: rotate(90deg);
-    padding: 0.15rem 0;
+    transform: none;
+    padding: 0.1rem 0;
+  }
+
+  .folio-section {
+    padding: 2.8rem 1rem;
+  }
+
+  .folio-section--archive {
+    padding-bottom: 6.5rem;
+  }
+
+  .plate-card {
+    padding: 1rem;
+  }
+
+  /* Stack table cleanly into vertical cards on mobile */
+  .folio-table thead {
+    display: none;
+  }
+
+  .folio-table,
+  .folio-table tbody,
+  .folio-table tr,
+  .folio-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .folio-table tr {
+    padding: 0.85rem 0.75rem;
+    border-bottom: 1px solid var(--rule-brass);
+  }
+
+  .folio-table td {
+    padding: 0.25rem 0;
+    border-bottom: 0;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+
+  .folio-table td::before {
+    content: attr(data-label) "：";
+    color: var(--ink-faded);
+    font-size: 0.74rem;
+    margin-right: 0.25rem;
+  }
+
+  .folio-table tr.is-focus-row td:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .folio-table tr.is-focus-row {
+    border-left: 3px solid var(--brass-gold);
   }
 
   .ledger-item summary {
     grid-template-columns: 1fr auto;
-    gap: 0.35rem 0.6rem;
+    gap: 0.35rem 0.5rem;
   }
 
   .ledger-badge {

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Atmosphere layers: organic paper/leather grain, cinematic vignette & floating dust motes -->
+  <!-- Optical atmosphere -->
   <div class="atmo-grain" aria-hidden="true"></div>
   <div class="atmo-vignette" aria-hidden="true"></div>
   <div class="atmo-motes" aria-hidden="true">
@@ -19,27 +19,26 @@
     <span class="mote mote--2"></span>
     <span class="mote mote--3"></span>
     <span class="mote mote--4"></span>
-    <span class="mote mote--5"></span>
   </div>
 
-  <!-- Brass bookmark reading progress -->
+  <!-- Reading progress bar -->
   <div class="bookmark-bar" role="progressbar" aria-label="読了進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <div class="bookmark-bar__fill" id="progressFill"></div>
   </div>
 
-  <!-- Reusable SVG Ornament Symbols (Corner flourishes, Wax seal, Fleuron) -->
+  <!-- Reusable SVG Ornaments -->
   <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
     <defs>
       <symbol id="orn-corner" viewBox="0 0 64 64">
-        <path d="M2 62 V14 C2 7 7 2 14 2 H62" fill="none" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M8 54 V18 C8 12 12 8 18 8 H54" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-        <path d="M14 14 C20 14 24 10 26 4 M14 14 C14 20 10 24 4 26" fill="none" stroke="currentColor" stroke-width="0.9"/>
-        <circle cx="14" cy="14" r="2.2" fill="currentColor"/>
+        <path d="M2 62 V14 C2 7 7 2 14 2 H62" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M9 54 V18 C9 13 13 9 18 9 H54" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
+        <path d="M15 15 C21 15 24 11 26 5 M15 15 C15 21 11 24 5 26" fill="none" stroke="currentColor" stroke-width="0.9"/>
+        <circle cx="15" cy="15" r="2.2" fill="currentColor"/>
       </symbol>
       <symbol id="orn-fleuron" viewBox="0 0 240 28">
-        <line x1="0" y1="14" x2="88" y2="14" stroke="currentColor" stroke-width="0.7" opacity="0.55"/>
-        <line x1="152" y1="14" x2="240" y2="14" stroke="currentColor" stroke-width="0.7" opacity="0.55"/>
-        <path d="M96 14 C104 6 112 6 120 14 C128 6 136 6 144 14 C136 22 128 22 120 14 C112 22 104 22 96 14 Z" fill="none" stroke="currentColor" stroke-width="0.9"/>
+        <line x1="0" y1="14" x2="88" y2="14" stroke="currentColor" stroke-width="0.8" opacity="0.55"/>
+        <line x1="152" y1="14" x2="240" y2="14" stroke="currentColor" stroke-width="0.8" opacity="0.55"/>
+        <path d="M96 14 C104 6 112 6 120 14 C128 6 136 6 144 14 C136 22 128 22 120 14 C112 22 104 22 96 14 Z" fill="none" stroke="currentColor" stroke-width="0.95"/>
         <polygon points="120,6 124,14 120,22 116,14" fill="currentColor"/>
         <circle cx="88" cy="14" r="1.8" fill="currentColor"/>
         <circle cx="152" cy="14" r="1.8" fill="currentColor"/>
@@ -47,19 +46,19 @@
     </defs>
   </svg>
 
-  <!-- Floating Folio Navigation (Desktop left ribbon / Mobile bottom ribbon) -->
+  <!-- Navigation (Desktop left bookmark / Mobile bottom ribbon) -->
   <nav class="folio-nav" id="folioNav" aria-label="章立て">
     <div class="folio-nav__crest">
       <span class="folio-nav__roman">XII</span>
       <span class="folio-nav__label">冬季紀要</span>
     </div>
     <ol class="folio-nav__list">
-      <li><a class="folio-nav__link is-active" href="#frontispiece" data-section="frontispiece"><span class="fn-num">序</span><span class="fn-txt">扉と要旨</span></a></li>
-      <li><a class="folio-nav__link" href="#chapter-1" data-section="chapter-1"><span class="fn-num">一</span><span class="fn-txt">機械の共感</span></a></li>
-      <li><a class="folio-nav__link" href="#chapter-2" data-section="chapter-2"><span class="fn-num">二</span><span class="fn-txt">流派の天秤</span></a></li>
-      <li><a class="folio-nav__link" href="#chapter-3" data-section="chapter-3"><span class="fn-num">三</span><span class="fn-txt">微細な記号</span></a></li>
-      <li><a class="folio-nav__link" href="#chapter-4" data-section="chapter-4"><span class="fn-num">四</span><span class="fn-txt">距離の力学</span></a></li>
-      <li><a class="folio-nav__link" href="#archive" data-section="archive"><span class="fn-num">録</span><span class="fn-txt">原典索引</span></a></li>
+      <li><a class="folio-nav__link is-active" href="#frontispiece" data-section="frontispiece"><span class="fn-num">序</span><span class="fn-txt">扉</span></a></li>
+      <li><a class="folio-nav__link" href="#chapter-1" data-section="chapter-1"><span class="fn-num">一</span><span class="fn-txt">AI支援</span></a></li>
+      <li><a class="folio-nav__link" href="#chapter-2" data-section="chapter-2"><span class="fn-num">二</span><span class="fn-txt">流派</span></a></li>
+      <li><a class="folio-nav__link" href="#chapter-3" data-section="chapter-3"><span class="fn-num">三</span><span class="fn-txt">非言語</span></a></li>
+      <li><a class="folio-nav__link" href="#chapter-4" data-section="chapter-4"><span class="fn-num">四</span><span class="fn-txt">対話</span></a></li>
+      <li><a class="folio-nav__link" href="#archive" data-section="archive"><span class="fn-num">録</span><span class="fn-txt">索引</span></a></li>
     </ol>
   </nav>
 
@@ -75,19 +74,17 @@
       <svg class="corner corner--br" aria-hidden="true"><use href="#orn-corner"/></svg>
 
       <div class="frontispiece__grid">
-        <!-- Vertical Japanese running title (書物の柱) -->
         <p class="vertical-pillar" aria-hidden="true">二〇二六年 十二月 冬季特別紀要・第十二輯</p>
 
         <div class="frontispiece__body">
-          <p class="edition-mark"><em>Folio XII</em> &ensp;·&ensp; 二〇二六年十二月二十九日編纂</p>
+          <p class="edition-mark"><em>Folio XII</em> &ensp;·&ensp; 二〇二六年十二月編纂</p>
 
           <h1 class="frontispiece__title">
-            心理療法と<br />対人心理学の<br />現在地<span class="frontispiece__year">2026</span>
+            心理療法と<br />対人心理学の現在地<span class="frontispiece__year">2026</span>
           </h1>
 
           <p class="frontispiece__lead">
-            生成AIの共感はどこまで臨床に届くのか。心理療法の「最強の流派」は存在するのか。そして、視線やカルテのたった一文はいかにして人の心を変えるのか。<br />
-            2026年後半の大型RCT・メタ分析・実験社会心理学18篇を、その<strong>限界（Caveats）</strong>とともに編んだ特別図録。
+            生成AIの共感はどこまで臨床に届くのか。心理療法に「最強の流派」はあるのか。そして視線やカルテのたった一文はいかにして関係を変えるのか。2026年後半の実証研究18篇を、その<strong>限界（Caveats）</strong>とともに編んだ特別図録。
           </p>
 
           <div class="wax-seal-row">
@@ -99,74 +96,54 @@
               </svg>
             </div>
             <p class="wax-seal-caption">
-              本紀要の結論 ―― AIや特定流派に「平均的な特効薬」を求める時代は終わり、<strong>個人の語りへの適合</strong>と<strong>非言語・文脈の微細な設計</strong>へ焦点が移った。
+              <strong>本紀要の結論</strong> ―― AIや特定流派に「平均的な特効薬」を求める時代は終わり、<strong>個人の語りへの適合</strong>と<strong>非言語・文脈の微細な設計</strong>へ焦点が移った。
             </p>
           </div>
         </div>
 
-        <!-- Custom Engraving Frontispiece Artwork: Library Arch, Armillary & Open Folio -->
-        <figure class="frontispiece__plate" aria-label="書庫のアーチ窓と天球儀の銅版画風口絵">
-          <svg class="engraving-svg" viewBox="0 0 420 500" role="img">
+        <!-- Frontispiece Artwork (Pure line engraving, no tiny cramped text) -->
+        <figure class="frontispiece__plate">
+          <svg class="engraving-svg" viewBox="0 0 380 420" role="img" aria-label="書庫のアーチ窓と天球儀の銅版画口絵">
             <defs>
               <radialGradient id="lampGlow" cx="50%" cy="44%" r="48%">
-                <stop offset="0%" stop-color="#C39346" stop-opacity="0.28"/>
-                <stop offset="55%" stop-color="#614C22" stop-opacity="0.09"/>
+                <stop offset="0%" stop-color="#C39346" stop-opacity="0.3"/>
+                <stop offset="55%" stop-color="#614C22" stop-opacity="0.1"/>
                 <stop offset="100%" stop-color="#020905" stop-opacity="0"/>
               </radialGradient>
               <linearGradient id="archShade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0E1D14"/>
+                <stop offset="0%" stop-color="#0F2016"/>
                 <stop offset="100%" stop-color="#030805"/>
               </linearGradient>
             </defs>
-            <!-- Gothic Library Arch -->
-            <path d="M40 470 V180 C40 82 118 28 210 28 C302 28 380 82 380 180 V470 Z" fill="url(#archShade)" stroke="#8E7139" stroke-width="1.2"/>
-            <path d="M54 470 V184 C54 96 124 44 210 44 C296 44 366 96 366 184 V470" fill="none" stroke="#C39346" stroke-width="0.6" opacity="0.55"/>
-            <!-- Subtle warm light pool -->
-            <circle cx="210" cy="220" r="175" fill="url(#lampGlow)"/>
-            <!-- Architectural window tracery -->
-            <path d="M210 44 V148 M112 104 L210 148 L308 104" stroke="#614C22" stroke-width="0.7" opacity="0.55"/>
-            <circle cx="210" cy="96" r="24" fill="none" stroke="#C39346" stroke-width="0.8" opacity="0.6"/>
-            <circle cx="210" cy="96" r="14" fill="none" stroke="#C39346" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.6"/>
-            <!-- Armillary Sphere (Symbol of inquiry & balance) -->
-            <g transform="translate(210, 232)" stroke="#C39346" fill="none">
-              <circle r="84" stroke-width="1.1" opacity="0.9"/>
-              <circle r="76" stroke-width="0.5" stroke-dasharray="3 4" opacity="0.5"/>
-              <ellipse rx="84" ry="26" transform="rotate(-24)" stroke-width="0.95" opacity="0.85"/>
-              <ellipse rx="84" ry="26" transform="rotate(24)" stroke-width="0.95" opacity="0.85"/>
-              <ellipse rx="32" ry="84" stroke-width="0.7" opacity="0.55"/>
-              <line x1="-102" y1="54" x2="102" y2="-54" stroke-width="0.9" opacity="0.8"/>
-              <polygon points="106,-56 96,-56 101,-47" fill="#C39346"/>
-              <circle r="11" fill="#07100B" stroke="#C39346" stroke-width="1.2"/>
-              <circle r="3.5" fill="#C39346"/>
+            <path d="M36 396 V154 C36 68 106 20 190 20 C274 20 344 68 344 154 V396 Z" fill="url(#archShade)" stroke="#8E7139" stroke-width="1.3"/>
+            <path d="M48 396 V158 C48 80 112 34 190 34 C268 34 332 80 332 158 V396" fill="none" stroke="#C39346" stroke-width="0.65" opacity="0.55"/>
+            <circle cx="190" cy="190" r="150" fill="url(#lampGlow)"/>
+            <path d="M190 34 V126 M102 88 L190 126 L278 88" stroke="#614C22" stroke-width="0.7" opacity="0.55"/>
+            <circle cx="190" cy="80" r="20" fill="none" stroke="#C39346" stroke-width="0.85" opacity="0.65"/>
+            <!-- Armillary Sphere -->
+            <g transform="translate(190, 198)" stroke="#C39346" fill="none">
+              <circle r="72" stroke-width="1.2"/>
+              <circle r="64" stroke-width="0.55" stroke-dasharray="3 4" opacity="0.55"/>
+              <ellipse rx="72" ry="22" transform="rotate(-24)" stroke-width="1" opacity="0.85"/>
+              <ellipse rx="72" ry="22" transform="rotate(24)" stroke-width="1" opacity="0.85"/>
+              <ellipse rx="28" ry="72" stroke-width="0.7" opacity="0.5"/>
+              <line x1="-88" y1="46" x2="88" y2="-46" stroke-width="1" opacity="0.85"/>
+              <polygon points="92,-48 82,-48 87,-40" fill="#C39346"/>
+              <circle r="10" fill="#07100B" stroke="#C39346" stroke-width="1.2"/>
+              <circle r="3" fill="#C39346"/>
             </g>
-            <!-- Open Leather Folio at Base -->
-            <g transform="translate(210, 396)">
-              <path d="M-112 24 Q-56 4 0 22 Q56 4 112 24 L124 54 Q60 36 0 54 Q-60 36 -124 54 Z" fill="#14231A" stroke="#C39346" stroke-width="1"/>
-              <path d="M-104 16 Q-52 -4 0 14 Q52 -4 104 16 L112 42 Q56 26 0 42 Q-56 26 -112 42 Z" fill="#E8DEC9" opacity="0.92" stroke="#614C22" stroke-width="0.8"/>
-              <line x1="0" y1="14" x2="0" y2="54" stroke="#614C22" stroke-width="1.2"/>
-              <!-- Tiny engraved text lines on open book -->
-              <g stroke="#614C22" stroke-width="0.8" opacity="0.65">
-                <line x1="-84" y1="14" x2="-22" y2="18"/>
-                <line x1="-88" y1="22" x2="-20" y2="26"/>
-                <line x1="-90" y1="30" x2="-24" y2="34"/>
-                <line x1="22" y1="18" x2="84" y2="14"/>
-                <line x1="20" y1="26" x2="88" y2="22"/>
-                <line x1="24" y1="34" x2="90" y2="30"/>
-              </g>
-            </g>
-            <!-- Star flecks -->
-            <g fill="#C39346" opacity="0.75">
-              <circle cx="96" cy="176" r="1.5"/>
-              <circle cx="328" cy="168" r="1.8"/>
-              <circle cx="118" cy="322" r="1.3"/>
-              <circle cx="304" cy="316" r="1.5"/>
+            <!-- Open Leather Folio -->
+            <g transform="translate(190, 338)">
+              <path d="M-98 20 Q-49 3 0 18 Q49 3 98 20 L108 46 Q52 30 0 46 Q-52 30 -108 46 Z" fill="#14231A" stroke="#C39346" stroke-width="1"/>
+              <path d="M-90 13 Q-45 -4 0 11 Q45 -4 90 13 L98 36 Q48 22 0 36 Q-48 22 -98 36 Z" fill="#E8DEC9" opacity="0.92" stroke="#614C22" stroke-width="0.8"/>
+              <line x1="0" y1="11" x2="0" y2="46" stroke="#614C22" stroke-width="1.2"/>
             </g>
           </svg>
           <figcaption class="plate-sign"><em>Frontispiece</em> ―― 天球儀と開かれた紀要</figcaption>
         </figure>
       </div>
 
-      <!-- 3 Monumental Numbers embedded like brass plaques -->
+      <!-- 3 Key Numbers -->
       <div class="plaque-strip" aria-label="本稿を象徴する3つの数値">
         <div class="plaque">
           <span class="plaque__num">13,933</span>
@@ -176,7 +153,7 @@
         <div class="plaque">
           <span class="plaque__num">241</span>
           <span class="plaque__meta">篇（スコーピングレビュー）</span>
-          <p class="plaque__desc">メンタルヘルスLLM研究の総覧。RCTでは群間差が小さいか無く、開示で共感が低下</p>
+          <p class="plaque__desc">メンタルヘルスLLM研究の総覧。RCTの群間差は小〜無、開示で共感が低下</p>
         </div>
         <div class="plaque plaque--gold">
           <span class="plaque__num">0.70</span>
@@ -189,7 +166,7 @@
 
   <main class="book-body">
     <!-- ====================================================================
-         CHAPTER I: DARK LEATHER FOLIO (AI & Clinical Reality)
+         CHAPTER I: DARK LEATHER FOLIO
          ==================================================================== -->
     <section class="folio-section folio-section--dark" id="chapter-1">
       <div class="folio-container">
@@ -201,123 +178,109 @@
           <p class="chapter-vertical" aria-hidden="true">第一部・臨床と人工知能</p>
         </header>
 
-        <!-- Plate I: Understanding-aiding Engraving Diagram -->
-        <figure class="editorial-plate">
-          <div class="editorial-plate__art">
-            <svg class="plate-svg" viewBox="0 0 760 320" role="img" aria-label="生成AIの共感と臨床の壁を示す銅版画風概念図">
+        <!-- Plate I: Responsive Art + Structured Key Points (Zero cramped text on mobile) -->
+        <figure class="plate-card">
+          <div class="plate-card__visual">
+            <svg class="art-svg" viewBox="0 0 640 220" role="img" aria-label="ガラス鐘の中の機械鏡と温かいランタンの対比イラスト">
               <defs>
                 <radialGradient id="aiCold" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#8FA8A0" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#020905" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#90ACA3" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="#040B07" stop-opacity="0"/>
                 </radialGradient>
                 <radialGradient id="humanWarm" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#C39346" stop-opacity="0.30"/>
-                  <stop offset="100%" stop-color="#020905" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#C39346" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="#040B07" stop-opacity="0"/>
                 </radialGradient>
               </defs>
-              <!-- Outer antique frame -->
-              <rect x="10" y="10" width="740" height="300" fill="#060E09" stroke="#614C22" stroke-width="1"/>
-              <rect x="16" y="16" width="728" height="288" fill="none" stroke="#C39346" stroke-width="0.5" opacity="0.45"/>
-
-              <!-- Left side: Automaton / Glass Bell Jar (AI) -->
-              <circle cx="195" cy="158" r="115" fill="url(#aiCold)"/>
-              <path d="M128 242 V136 C128 96 158 68 195 68 C232 68 262 96 262 136 V242 Z" fill="rgba(143,168,160,0.06)" stroke="#9AB0A8" stroke-width="1.2"/>
-              <ellipse cx="195" cy="242" rx="74" ry="12" fill="#0B1510" stroke="#8E7139" stroke-width="1"/>
-              <!-- Geometric brass mirror inside jar -->
-              <circle cx="195" cy="146" r="34" fill="none" stroke="#C39346" stroke-width="1"/>
-              <polygon points="195,116 221,161 169,161" fill="none" stroke="#9AB0A8" stroke-width="0.9"/>
-              <circle cx="195" cy="146" r="6" fill="#9AB0A8" opacity="0.8"/>
-              <text x="195" y="276" text-anchor="middle" fill="#D4CFC4" font-family="Zen Old Mincho, serif" font-size="14">生成AIチャットボット</text>
-              <text x="195" y="294" text-anchor="middle" fill="#8E8779" font-family="Zen Kaku Gothic New, sans-serif" font-size="11">情緒的応答は流暢だが一般論に留まる</text>
-
-              <!-- Center Glass Barrier (3 clinical barriers) -->
-              <line x1="380" y1="36" x2="380" y2="284" stroke="#C26556" stroke-width="1.4" stroke-dasharray="4 4"/>
-              <g transform="translate(380, 74)">
-                <rect x="-82" y="-14" width="164" height="28" fill="#170E0D" stroke="#C26556" stroke-width="0.9"/>
-                <text x="0" y="4" text-anchor="middle" fill="#E6B2A8" font-family="Zen Kaku Gothic New, sans-serif" font-size="11.5">① AI開示で共感評価が低下</text>
+              <rect x="6" y="6" width="628" height="208" fill="#050D08" stroke="#614C22" stroke-width="1"/>
+              <rect x="12" y="12" width="616" height="196" fill="none" stroke="#C39346" stroke-width="0.5" opacity="0.45"/>
+              <!-- Left: Glass Bell Jar -->
+              <circle cx="165" cy="112" r="88" fill="url(#aiCold)"/>
+              <path d="M112 178 V94 C112 62 135 40 165 40 C195 40 218 62 218 94 V178 Z" fill="rgba(144,172,163,0.07)" stroke="#9AB2AA" stroke-width="1.2"/>
+              <ellipse cx="165" cy="178" rx="60" ry="9" fill="#0B1510" stroke="#8E7139" stroke-width="1"/>
+              <circle cx="165" cy="106" r="28" fill="none" stroke="#C39346" stroke-width="1"/>
+              <polygon points="165,81 186,118 144,118" fill="none" stroke="#9AB2AA" stroke-width="1"/>
+              <circle cx="165" cy="106" r="5" fill="#9AB2AA"/>
+              <!-- Center Barrier -->
+              <line x1="320" y1="26" x2="320" y2="194" stroke="#CF7263" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <circle cx="320" cy="110" r="16" fill="#180D0C" stroke="#CF7263" stroke-width="1.1"/>
+              <line x1="313" y1="103" x2="327" y2="117" stroke="#CF7263" stroke-width="1.4"/>
+              <line x1="327" y1="103" x2="313" y2="117" stroke="#CF7263" stroke-width="1.4"/>
+              <!-- Right: Warm Lantern -->
+              <circle cx="475" cy="112" r="88" fill="url(#humanWarm)"/>
+              <g transform="translate(475, 106)" stroke="#C39346">
+                <circle r="38" fill="none" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.7"/>
+                <circle r="24" fill="rgba(195,147,70,0.16)" stroke-width="1.2"/>
+                <path d="M0 -15 C7 -5 8 4 0 14 C-8 4 -7 -5 0 -15 Z" fill="#C39346"/>
               </g>
-              <g transform="translate(380, 154)">
-                <rect x="-82" y="-14" width="164" height="28" fill="#170E0D" stroke="#C26556" stroke-width="0.9"/>
-                <text x="0" y="4" text-anchor="middle" fill="#E6B2A8" font-family="Zen Kaku Gothic New, sans-serif" font-size="11.5">② 不安への効果ほぼゼロ</text>
-              </g>
-              <g transform="translate(380, 234)">
-                <rect x="-82" y="-14" width="164" height="28" fill="#170E0D" stroke="#C26556" stroke-width="0.9"/>
-                <text x="0" y="4" text-anchor="middle" fill="#E6B2A8" font-family="Zen Kaku Gothic New, sans-serif" font-size="11.5">③ 危機評価・案内が遅延</text>
-              </g>
-
-              <!-- Right side: Warm Lantern / Human Clinical Presence -->
-              <circle cx="565" cy="158" r="115" fill="url(#humanWarm)"/>
-              <!-- Radiating warm lantern rays -->
-              <g transform="translate(565, 146)" stroke="#C39346">
-                <circle r="44" fill="none" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.65"/>
-                <circle r="28" fill="rgba(195,147,70,0.14)" stroke-width="1.2"/>
-                <path d="M0 -18 C8 -6 10 4 0 16 C-10 4 -8 -6 0 -18 Z" fill="#C39346"/>
-                <line x1="-58" y1="0" x2="-48" y2="0" stroke-width="0.9"/>
-                <line x1="48" y1="0" x2="58" y2="0" stroke-width="0.9"/>
-                <line x1="0" y1="-58" x2="0" y2="-48" stroke-width="0.9"/>
-                <line x1="0" y1="48" x2="0" y2="58" stroke-width="0.9"/>
-              </g>
-              <path d="M510 232 Q565 212 620 232" fill="none" stroke="#C39346" stroke-width="1.1"/>
-              <text x="565" y="276" text-anchor="middle" fill="#EAE3D5" font-family="Zen Old Mincho, serif" font-size="14">人間の臨床的関与</text>
-              <text x="565" y="294" text-anchor="middle" fill="#C39346" font-family="Zen Kaku Gothic New, sans-serif" font-size="11">危険度評価・文脈理解・関係性の責任</text>
+              <path d="M425 174 Q475 156 525 174" fill="none" stroke="#C39346" stroke-width="1.2"/>
             </svg>
           </div>
-          <figcaption class="editorial-plate__caption">
-            <strong>図版一：ガラス鐘のなかの共感。</strong>
-            AIは言葉の上で温かく応答できるが、2026年の大規模レビュー（241件・29件）は、開示ペナルティ・不安領域の無効果・危機介入の遅れという3つの壁を明示した。
+          <div class="plate-card__legend">
+            <div class="legend-col">
+              <span class="legend-tag">左：生成AIチャットボット</span>
+              <p>情緒的な受容の言葉は流暢だが、一般論にとどまる。</p>
+            </div>
+            <div class="legend-col legend-col--crimson">
+              <span class="legend-tag">中央：臨床の3つの壁</span>
+              <ul>
+                <li>AI開示で共感評価が低下</li>
+                <li>不安症状への効果はほぼゼロ</li>
+                <li>危機評価・窓口案内が遅延</li>
+              </ul>
+            </div>
+            <div class="legend-col legend-col--gold">
+              <span class="legend-tag">右：人間の臨床的関与</span>
+              <p>切迫性の見立て、文脈理解、関係性の継続責任。</p>
+            </div>
+          </div>
+          <figcaption class="plate-card__cap">
+            <strong>図版一：ガラス鐘のなかの共感。</strong> 2026年の大規模レビュー（241件・29件）が示したAI支援と人的支援の境界。
           </figcaption>
         </figure>
 
         <div class="prose">
-          <p class="dropcap">
-            メンタルヘルス領域における大規模言語モデル（LLM）の実装を241件の文献から整理したスコーピングレビュー（Babaei et al., 2026）は、研究デザインの差が結論を大きく歪めている事実を突きつけた。対照群のない前後比較では華々しい改善が並びやすい一方、<strong>厳密なランダム化比較試験（RCT）における群間差は小さいか、認められない</strong>ケースが大半である。
+          <p>
+            <span class="init-lead">メンタルヘルス領域</span>における大規模言語モデル（LLM）の実装を241件の文献から整理したスコーピングレビュー（Babaei et al., 2026）は、研究デザインの差が結論を大きく歪めている事実を突きつけた。対照群のない前後比較では華々しい改善が並びやすい一方、<strong>厳密なランダム化比較試験（RCT）における群間差は小さいか、認められない</strong>ケースが大半である。
           </p>
           <p>
-            さらに厄介なのが「AIであることの開示」がもたらす心理的コストだ。同じ応答であっても「AIが書いた」と実験的に明かされると、受け手の共感評価は下がる（<code>psychotherapy/0072</code>）。家庭医の広告を用いた1,030人の実験でも、「AIを使っている」と明示した医師は温かさ・有能さ・予約意欲がいずれも低下し、その不利は若い回答者ほど大きかった（<code>impression/0040</code>）。
+            さらに見逃せないのが「AIであることの開示」がもたらす心理的コストだ。同じ応答であっても「AIが書いた」と実験的に明かされると、受け手の共感評価は下がる（<code>psychotherapy/0072</code>）。家庭医の広告を用いた1,030人の実験でも、「AIを使っている」と明示した医師は温かさ・有能さ・予約意欲がいずれも低下し、その不利は若い回答者ほど大きかった（<code>impression/0040</code>）。
           </p>
         </div>
 
-        <!-- Improved Academic Table (Playbook rules: no vertical borders, right-aligned numbers, single-row highlight) -->
+        <!-- Mobile-friendly responsive Table (Stacks cleanly into cards on narrow screens) -->
         <div class="table-card">
           <p class="table-card__title">AIチャットボットCBTはうつに中程度の効果を示すが、不安への効果はほぼゼロにとどまる</p>
-          <div class="table-scroll">
-            <table class="folio-table">
-              <thead>
-                <tr>
-                  <th>検証対象</th>
-                  <th class="t-num">規模</th>
-                  <th class="t-num">効果量</th>
-                  <th>実務上の読み方と限界</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>AIチャットボットCBT（うつ）</td>
-                  <td class="t-num">10件 / 1,301人</td>
-                  <td class="t-num">
-                    <span class="t-val">d = −0.40</span>
-                    <span class="t-bar"><span style="width:46%"></span></span>
-                  </td>
-                  <td>有意（p = .0005）だが研究基盤はまだ小さい。</td>
-                </tr>
-                <tr class="is-focus-row">
-                  <td><strong>AIチャットボットCBT（不安）</strong></td>
-                  <td class="t-num">10件 / 1,301人</td>
-                  <td class="t-num">
-                    <span class="t-val t-val--gold">d = −0.03</span>
-                    <span class="t-bar"><span class="is-gold" style="width:4%"></span></span>
-                  </td>
-                  <td><strong>効果ほぼゼロ（I² = 0%）。</strong>不安への単独適用は根拠薄。</td>
-                </tr>
-                <tr>
-                  <td>AI補助＋手厚い人的支援</td>
-                  <td class="t-num">41件 / 7,577人</td>
-                  <td class="t-num"><span class="t-val">g = −4.28*</span></td>
-                  <td>人的支援の重要性は示唆するが、数値は非現実的で確実性極低。</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <table class="folio-table">
+            <thead>
+              <tr>
+                <th>検証対象</th>
+                <th class="t-num">規模</th>
+                <th class="t-num">効果量</th>
+                <th>実務上の読み方と限界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="検証対象"><strong>AIチャットボットCBT（うつ）</strong></td>
+                <td class="t-num" data-label="規模">10件 / 1,301人</td>
+                <td class="t-num" data-label="効果量"><span class="t-val">d = −0.40</span></td>
+                <td data-label="評価と限界">有意（p = .0005）だが研究基盤はまだ小さい。</td>
+              </tr>
+              <tr class="is-focus-row">
+                <td data-label="検証対象"><strong>AIチャットボットCBT（不安）</strong></td>
+                <td class="t-num" data-label="規模">10件 / 1,301人</td>
+                <td class="t-num" data-label="効果量"><span class="t-val t-val--gold">d = −0.03</span></td>
+                <td data-label="評価と限界"><strong>効果ほぼゼロ（I² = 0%）。</strong>不安への単独適用は根拠が薄い。</td>
+              </tr>
+              <tr>
+                <td data-label="検証対象"><strong>AI補助＋手厚い人的支援</strong></td>
+                <td class="t-num" data-label="規模">41件 / 7,577人</td>
+                <td class="t-num" data-label="効果量"><span class="t-val">g = −4.28*</span></td>
+                <td data-label="評価と限界">人的支援の重要性は示唆するが、数値は非現実的で確実性極低。</td>
+              </tr>
+            </tbody>
+          </table>
           <p class="table-card__note">
             * <code>psychotherapy/0040</code> の g = −4.28 は心理介入としてありえない大きさであり、効果量としてそのまま引用すべきではない。また自殺・自傷の打ち明けに対する29研究のレビュー（<code>psychotherapy/0073</code>）では、AIは一般論の共感にとどまり、危険度評価はまれで、危機窓口案内まで何往復もかかり、ジェイルブレイク下で有害応答が多発した。
           </p>
@@ -328,7 +291,7 @@
     </section>
 
     <!-- ====================================================================
-         CHAPTER II: WARM PARCHMENT TIP-IN SHEET (抜き刷り・明暗の転換！)
+         CHAPTER II: WARM PARCHMENT TIP-IN SHEET (抜き刷り)
          ==================================================================== -->
     <section class="folio-section folio-section--parchment" id="chapter-2">
       <div class="parchment-edge parchment-edge--top" aria-hidden="true"></div>
@@ -341,81 +304,76 @@
           <p class="chapter-vertical chapter-vertical--ink" aria-hidden="true">第二部・心理療法の適合性</p>
         </header>
 
-        <!-- Plate II: Scales of Equivalence & Narrative Compass (Ink on Parchment) -->
-        <figure class="editorial-plate editorial-plate--parchment">
-          <div class="editorial-plate__art">
-            <svg class="plate-svg" viewBox="0 0 760 320" role="img" aria-label="ACTと他療法が水平に釣り合う天秤と、語りの適合を示す効果量図">
-              <rect x="8" y="8" width="744" height="304" fill="#F4ECDC" stroke="#8C7348" stroke-width="1"/>
-              <rect x="14" y="14" width="732" height="292" fill="none" stroke="#8C7348" stroke-width="0.5" opacity="0.55"/>
+        <!-- Plate II: Pure Scale Engraving + Responsive HTML Effect-Size Bars -->
+        <figure class="plate-card plate-card--parchment">
+          <div class="plate-two-part">
+            <div class="scale-box">
+              <svg class="art-svg art-svg--scale" viewBox="0 0 320 210" role="img" aria-label="ACTと他確立療法が水平に釣り合うアンティーク天秤">
+                <g transform="translate(160, 120)" stroke="#2A2118" fill="none">
+                  <line x1="0" y1="-72" x2="0" y2="62" stroke-width="1.8"/>
+                  <path d="M-34 62 H34 M-22 56 H22" stroke-width="1.5"/>
+                  <line x1="-96" y1="-52" x2="96" y2="-50" stroke-width="2"/>
+                  <circle cx="0" cy="-51" r="5" fill="#8C7348" stroke="#2A2118" stroke-width="1.1"/>
+                  <line x1="-90" y1="-52" x2="-108" y2="-4" stroke-width="0.9"/>
+                  <line x1="-90" y1="-52" x2="-72" y2="-4" stroke-width="0.9"/>
+                  <path d="M-116 -4 Q-90 12 -64 -4 Z" fill="#E3D5BC" stroke-width="1.2"/>
+                  <line x1="90" y1="-50" x2="72" y2="-2" stroke-width="0.9"/>
+                  <line x1="90" y1="-50" x2="108" y2="-2" stroke-width="0.9"/>
+                  <path d="M64 -2 Q90 14 116 -2 Z" fill="#E3D5BC" stroke-width="1.2"/>
+                </g>
+              </svg>
+              <p class="scale-stat">ACT vs 他確立療法：<strong>g = −0.01</strong>（p = .86）</p>
+              <p class="scale-sub">34本のRCT直接比較で、平均効果の天秤は完全に水平。</p>
+            </div>
 
-              <!-- Left: Perfectly balanced antique scale (ACT vs Bona Fide g = -0.01) -->
-              <g transform="translate(175, 165)" stroke="#2A2118" fill="none">
-                <line x1="0" y1="-88" x2="0" y2="76" stroke-width="1.6"/>
-                <path d="M-36 76 H36 M-24 70 H24" stroke-width="1.4"/>
-                <!-- Horizontal beam (g = -0.01 -> virtually flat) -->
-                <line x1="-102" y1="-64" x2="102" y2="-62" stroke-width="1.8"/>
-                <circle cx="0" cy="-63" r="5" fill="#8C7348" stroke="#2A2118" stroke-width="1"/>
-                <!-- Left pan: ACT -->
-                <line x1="-96" y1="-64" x2="-116" y2="-8" stroke-width="0.8"/>
-                <line x1="-96" y1="-64" x2="-76" y2="-8" stroke-width="0.8"/>
-                <path d="M-124 -8 Q-96 8 -68 -8 Z" fill="#E6DAC3" stroke-width="1.2"/>
-                <text x="-96" y="22" text-anchor="middle" fill="#2A2118" font-family="Zen Old Mincho, serif" font-size="12.5" font-weight="700" stroke="none">ACT</text>
-                <!-- Right pan: Other bona fide -->
-                <line x1="96" y1="-62" x2="76" y2="-6" stroke-width="0.8"/>
-                <line x1="96" y1="-62" x2="116" y2="-6" stroke-width="0.8"/>
-                <path d="M68 -6 Q96 10 124 -6 Z" fill="#E6DAC3" stroke-width="1.2"/>
-                <text x="96" y="22" text-anchor="middle" fill="#2A2118" font-family="Zen Old Mincho, serif" font-size="12.5" font-weight="700" stroke="none">他確立療法</text>
-                <text x="0" y="-102" text-anchor="middle" fill="#7A3126" font-family="Cormorant Garamond, serif" font-style="italic" font-size="16" stroke="none">g = −0.01 (p = .86)</text>
-                <text x="0" y="106" text-anchor="middle" fill="#5A4C3C" font-family="Zen Kaku Gothic New, sans-serif" font-size="11" stroke="none">34 RCTs 直接比較：平均効果は水平</text>
-              </g>
-
-              <!-- Vertical ink divider -->
-              <line x1="342" y1="36" x2="342" y2="284" stroke="#8C7348" stroke-width="0.7" stroke-dasharray="3 3"/>
-
-              <!-- Right: Clean Horizontal Bar Chart (Single Crimson-Gold Emphasis) -->
-              <g transform="translate(372, 46)">
-                <text x="0" y="8" fill="#5A4C3C" font-family="Zen Kaku Gothic New, sans-serif" font-size="11" font-weight="700">効果量の比較（絶対値概観）</text>
-
-                <!-- Bar 1: Narrative Fit (Focus) -->
-                <text x="0" y="42" fill="#1E1710" font-family="Zen Old Mincho, serif" font-size="13" font-weight="700">病の語りに適合した療法（概念実証）</text>
-                <rect x="0" y="50" width="278" height="14" fill="#8E5B1E"/>
-                <text x="288" y="61" fill="#8E5B1E" font-family="Cormorant Garamond, serif" font-weight="600" font-size="15">d = 0.87</text>
-
-                <!-- Bar 2: BA -->
-                <text x="0" y="96" fill="#2A2118" font-family="Zen Old Mincho, serif" font-size="12.5">行動活性化 BA（対照群比 · 105 RCT）</text>
-                <rect x="0" y="104" width="214" height="12" fill="#4E4335"/>
-                <text x="224" y="114" fill="#2A2118" font-family="Cormorant Garamond, serif" font-weight="600" font-size="14.5">SMD = 0.67</text>
-
-                <!-- Bar 3: AI-CBT Depression -->
-                <text x="0" y="148" fill="#4E4335" font-family="Zen Old Mincho, serif" font-size="12.5">AIチャットボットCBT（うつ症状）</text>
-                <rect x="0" y="156" width="128" height="11" fill="#8C7F6E"/>
-                <text x="138" y="166" fill="#4E4335" font-family="Cormorant Garamond, serif" font-weight="600" font-size="14">|d| = 0.40</text>
-
-                <!-- Bar 4: AI-CBT Anxiety -->
-                <text x="0" y="198" fill="#6E6254" font-family="Zen Old Mincho, serif" font-size="12.5">AIチャットボットCBT（不安症状）</text>
-                <rect x="0" y="206" width="10" height="11" fill="#B0A492"/>
-                <text x="20" y="216" fill="#6E6254" font-family="Cormorant Garamond, serif" font-weight="600" font-size="14">|d| = 0.03</text>
-
-                <text x="0" y="246" fill="#6E6254" font-family="Zen Kaku Gothic New, sans-serif" font-size="10.5">※ 語りの適合（n=99）は事後分類であり前向き検証待ち</text>
-              </g>
-            </svg>
+            <div class="effect-bars">
+              <p class="effect-bars__head">効果量の比較（絶対値概観）</p>
+              <div class="ebar is-highlight">
+                <div class="ebar__meta">
+                  <span>病の語りに適合した療法（概念実証）</span>
+                  <strong>d = 0.87</strong>
+                </div>
+                <div class="ebar__track"><span style="width: 92%"></span></div>
+              </div>
+              <div class="ebar">
+                <div class="ebar__meta">
+                  <span>行動活性化 BA（対照群比・105 RCT）</span>
+                  <strong>SMD = 0.67</strong>
+                </div>
+                <div class="ebar__track"><span style="width: 71%"></span></div>
+              </div>
+              <div class="ebar">
+                <div class="ebar__meta">
+                  <span>AIチャットボットCBT（うつ症状）</span>
+                  <strong>|d| = 0.40</strong>
+                </div>
+                <div class="ebar__track"><span style="width: 42%"></span></div>
+              </div>
+              <div class="ebar is-muted">
+                <div class="ebar__meta">
+                  <span>AIチャットボットCBT（不安症状）</span>
+                  <strong>|d| = 0.03</strong>
+                </div>
+                <div class="ebar__track"><span style="width: 4%"></span></div>
+              </div>
+              <p class="effect-bars__note">※ 語りの適合（n=99）は事後分類による概念実証であり、前向き検証待ち。</p>
+            </div>
           </div>
-          <figcaption class="editorial-plate__caption editorial-plate__caption--ink">
+          <figcaption class="plate-card__cap plate-card__cap--ink">
             <strong>図版二：流派の天秤と適合性の針。</strong>
-            本格ACTを他の確立療法と比較した34件のRCTでは優位性が消えた（<code>psychotherapy/0097</code>）。一方、シンプルな行動活性化（105件・13,933人）は他療法と同等の強い効果を維持し（<code>psychotherapy/0099</code>）、本人の語りに合う療法の選択が大きな差を生む概念実証（<code>psychotherapy/0068</code>）が出ている。
+            本格ACTの優位性は認められず（<code>psychotherapy/0097</code>）、シンプルな行動活性化が他療法と同等の効果を維持した（<code>psychotherapy/0099</code>）。
           </figcaption>
         </figure>
 
         <div class="prose prose--ink">
-          <p class="dropcap dropcap--ink">
-            2026年夏の大型メタ分析が告げているのは、流派間の平均的な優劣を競う時代の終焉である。Cuijpersらによる行動活性化（BA）の検証（105 RCT、13,933人）は、複雑な認知再構成を省いたシンプルな行動介入が外来うつに中〜大の効果（<strong>SMD = 0.67</strong>）を12か月間維持し、他の精神療法と差がないことを示した。
+          <p>
+            <span class="init-lead init-lead--ink">2026年夏の大型メタ分析</span>が告げているのは、流派間の平均的な優劣を競う時代の終焉である。Cuijpersらによる行動活性化（BA）の検証（105 RCT、13,933人）は、複雑な認知再構成を省いたシンプルな行動介入が外来うつに中〜大の効果（<strong>SMD = 0.67</strong>）を12か月間維持し、他の精神療法と差がないことを示した。
           </p>
           <p>
             同時に、危機ケアの現場で注目される<strong>オープンダイアローグ</strong>の英国大型RCT（ODDESSI、494人、<code>psychotherapy/0091</code>）は、「何が変わり、何が変わらないか」を精密に切り分けた。主要評価項目の「再発までの期間」は通常ケアと差がなかった（<strong>HR = 0.95</strong>）が、副次項目では<strong>入院と危機ケアへの再紹介が減り、本人の回復感と満足度が上昇</strong>した。
           </p>
         </div>
 
-        <!-- Two parchment folio notes: Open Dialogue & Dropout/Corrections -->
         <div class="parchment-notes">
           <article class="p-note">
             <h3 class="p-note__title">オープンダイアローグ（ODDESSI, n=494）の正しい位置づけ</h3>
@@ -431,7 +389,7 @@
     </section>
 
     <!-- ====================================================================
-         CHAPTER III: DARK LEATHER FOLIO (Nonverbal, Context & Disclosure)
+         CHAPTER III: DARK LEATHER FOLIO
          ==================================================================== -->
     <section class="folio-section folio-section--dark" id="chapter-3">
       <div class="folio-container">
@@ -443,76 +401,72 @@
           <p class="chapter-vertical" aria-hidden="true">第三部・対人印象の機微</p>
         </header>
 
-        <!-- Plate III: Optical & Acoustic Dialogue Engraving -->
-        <figure class="editorial-plate">
-          <div class="editorial-plate__art">
-            <svg class="plate-svg" viewBox="0 0 760 280" role="img" aria-label="向き合う二人の視線・声の波形・文脈の橋を描く銅版画図">
-              <rect x="10" y="10" width="740" height="260" fill="#060E09" stroke="#614C22" stroke-width="1"/>
-              <rect x="16" y="16" width="728" height="248" fill="none" stroke="#C39346" stroke-width="0.5" opacity="0.45"/>
-
-              <!-- Left silhouette (Clinician / Speaker) -->
-              <g transform="translate(150, 148)" stroke="#C39346" fill="none">
-                <circle r="52" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.5"/>
-                <path d="M-18 -26 C2 -28 16 -14 14 2 C12 10 20 14 16 20 C12 24 8 24 6 32 L-22 36 Z" fill="#132219" stroke="#C39346" stroke-width="1.1"/>
-                <text x="0" y="82" text-anchor="middle" fill="#EAE3D5" font-family="Zen Old Mincho, serif" font-size="13" stroke="none">支援者・話し手</text>
+        <!-- Plate III: Pure Artwork + Responsive 3-channel legend -->
+        <figure class="plate-card">
+          <div class="plate-card__visual">
+            <svg class="art-svg" viewBox="0 0 640 190" role="img" aria-label="向き合う二人のシルエットと視線・声の波形・文脈の弧を描く銅版画イラスト">
+              <rect x="6" y="6" width="628" height="178" fill="#050D08" stroke="#614C22" stroke-width="1"/>
+              <rect x="12" y="12" width="616" height="166" fill="none" stroke="#C39346" stroke-width="0.5" opacity="0.45"/>
+              <!-- Left profile -->
+              <g transform="translate(115, 96)">
+                <circle r="44" fill="none" stroke="#C39346" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.5"/>
+                <path d="M-16 -22 C2 -24 14 -12 12 2 C10 9 18 13 14 18 C10 22 7 22 5 29 L-19 32 Z" fill="#132219" stroke="#C39346" stroke-width="1.2"/>
               </g>
-
-              <!-- Right silhouette (Client / Listener) -->
-              <g transform="translate(610, 148)" stroke="#C39346" fill="none">
-                <circle r="52" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.5"/>
-                <path d="M18 -26 C-2 -28 -16 -14 -14 2 C-12 10 -20 14 -16 20 C-12 24 -8 24 -6 32 L22 36 Z" fill="#132219" stroke="#C39346" stroke-width="1.1"/>
-                <text x="0" y="82" text-anchor="middle" fill="#EAE3D5" font-family="Zen Old Mincho, serif" font-size="13" stroke="none">クライエント・聞き手</text>
+              <!-- Right profile -->
+              <g transform="translate(525, 96)">
+                <circle r="44" fill="none" stroke="#C39346" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.5"/>
+                <path d="M16 -22 C-2 -24 -14 -12 -12 2 C-10 9 -18 13 -14 18 C-10 22 -7 22 -5 29 L19 32 Z" fill="#132219" stroke="#C39346" stroke-width="1.2"/>
               </g>
-
-              <!-- 3 subtle optical/acoustic channels between them -->
-              <g fill="none">
-                <!-- Gaze & nodding arc -->
-                <path d="M214 114 Q380 56 546 114" stroke="#C39346" stroke-width="1.3"/>
-                <text x="380" y="74" text-anchor="middle" fill="#C39346" font-family="Zen Kaku Gothic New, sans-serif" font-size="11.5">視線・頷き・前傾（温かさ d = 0.70）</text>
-
-                <!-- Voice waveform -->
-                <path d="M214 148 Q242 132 270 148 T326 148 T382 148 T438 148 T494 148 T546 148" stroke="#D5C8B0" stroke-width="1" opacity="0.75"/>
-                <text x="380" y="134" text-anchor="middle" fill="#D5C8B0" font-family="Zen Kaku Gothic New, sans-serif" font-size="11">声の自己類似性（信頼・好感度↑）</text>
-
-                <!-- Context note arc -->
-                <path d="M214 182 Q380 236 546 182" stroke="#8E7139" stroke-width="1.1" stroke-dasharray="4 3"/>
-                <text x="380" y="224" text-anchor="middle" fill="#B6AE9E" font-family="Zen Kaku Gothic New, sans-serif" font-size="11">生活事情の「一文」が偏見を反転させる</text>
-              </g>
+              <!-- Three optical/acoustic channels -->
+              <path d="M170 68 Q320 22 470 68" fill="none" stroke="#C39346" stroke-width="1.4"/>
+              <path d="M170 96 Q195 82 220 96 T270 96 T320 96 T370 96 T420 96 T470 96" fill="none" stroke="#EAE3D5" stroke-width="1.1" opacity="0.75"/>
+              <path d="M170 124 Q320 168 470 124" fill="none" stroke="#8E7139" stroke-width="1.2" stroke-dasharray="4 3"/>
             </svg>
           </div>
-          <figcaption class="editorial-plate__caption">
-            <strong>図版三：関係の光学と音響。</strong>
-            大掛かりな説得ではなく、非言語の同調、声の微細な類似、そして記録に添えた一文が、信頼と共感の経路を書き換える。
+          <div class="plate-card__legend">
+            <div class="legend-col legend-col--gold">
+              <span class="legend-tag">上弧：視線・頷き・前傾</span>
+              <p>温かさの評価を大きく高める（d = 0.70）。</p>
+            </div>
+            <div class="legend-col">
+              <span class="legend-tag">中央波：声の自己類似性</span>
+              <p>聞き手本人の声紋に似た声は信頼・好感度を高める。</p>
+            </div>
+            <div class="legend-col">
+              <span class="legend-tag">下弧：生活事情の一文</span>
+              <p>記録のラベルが生む偏見と共感低下を反転させる。</p>
+            </div>
+          </div>
+          <figcaption class="plate-card__cap">
+            <strong>図版三：関係の光学と音響。</strong> 説得の論理よりも、非言語・声・文脈の一文が信頼の経路を書き換える。
           </figcaption>
         </figure>
 
         <!-- Interactive Exhibit: Nonverbal Empathy × Attachment -->
         <div class="brass-box">
-          <div class="brass-box__head">
-            <h3 class="brass-box__title">非言語的共感は誰の「有能さ評価」まで動かすのか？</h3>
-            <p class="brass-box__sub">模擬セラピー動画オンラインRCT（257人・<code>impression/0086</code>）。受け手の愛着スタイルを切り替えて確認できる。</p>
-          </div>
+          <h3 class="brass-box__title">非言語的共感は誰の「有能さ評価」まで動かすのか？</h3>
+          <p class="brass-box__sub">模擬セラピー動画RCT（257人・<code>impression/0086</code>）。受け手の愛着スタイルを切替可能。</p>
 
           <div class="tab-switch" role="tablist" aria-label="受け手の愛着スタイル切替">
             <button class="tab-switch__btn is-active" type="button" role="tab" aria-selected="true" data-attachment="average">
-              全体の平均（一般視聴者）
+              全体の平均
             </button>
             <button class="tab-switch__btn" type="button" role="tab" aria-selected="false" data-attachment="insecure">
-              愛着が不安定な視聴者（不安型など）
+              愛着が不安定な層
             </button>
           </div>
 
           <div class="meter-stage" aria-live="polite">
             <div class="meter-item">
               <div class="meter-item__head">
-                <span>温かさの評価（Warmth）</span>
+                <span>温かさの評価</span>
                 <strong class="meter-val is-gold" id="warmthVal">大幅に上昇（d = 0.70）</strong>
               </div>
               <div class="meter-rail"><div class="meter-fill is-gold" id="warmthBar" style="width: 82%"></div></div>
             </div>
             <div class="meter-item">
               <div class="meter-item__head">
-                <span>専門的な有能さ（Competence）</span>
+                <span>専門的な有能さ</span>
                 <strong class="meter-val" id="compVal">有意差なし（p = .141）</strong>
               </div>
               <div class="meter-rail"><div class="meter-fill" id="compBar" style="width: 22%"></div></div>
@@ -523,10 +477,10 @@
           </div>
         </div>
 
-        <!-- Tip-in Medical Chart Comparison (Actual Vintage Slip feel!) -->
+        <!-- Vintage Medical Chart Slips -->
         <div class="slip-comparison">
           <p class="slip-comparison__lead">
-            <strong>カルテの一文実験（167人の臨床医・<code>impression/0022</code>）</strong> ―― ラベルだけ書かれた紙片と、生活事情を一文添えた紙片の対比
+            <strong>カルテの一文実験（167人の臨床医・<code>impression/0022</code>）</strong>
           </p>
           <div class="slip-grid">
             <div class="vintage-slip vintage-slip--before">
@@ -574,25 +528,24 @@
         </header>
 
         <div class="prose">
-          <p class="dropcap">
-            意見が対立する繊細な話題に向き合うとき、人は「感情を動かさず中立でいること」を安全な態度だと考えがちだ。しかし819人を対象とした3つの研究（<code>impression/0054</code>）は、対話に対して<strong>「何も感じない」中立の気持ちが強いほど、対話の評価・相手の印象・次も話したい意欲がいずれも下がる</strong>ことを示した。媒介していたのは脅威や敵意ではなく、<strong>関与の低下（Disengagement）</strong>である。
+          <p>
+            <span class="init-lead">意見が対立する繊細な話題</span>に向き合うとき、人は「感情を動かさず中立でいること」を安全な態度だと考えがちだ。しかし819人を対象とした3つの研究（<code>impression/0054</code>）は、対話に対して<strong>「何も感じない」中立の気持ちが強いほど、対話の評価・相手の印象・次も話したい意欲がいずれも下がる</strong>ことを示した。媒介していたのは脅威や敵意ではなく、<strong>関与の低下（Disengagement）</strong>である。
           </p>
         </div>
 
-        <!-- 3-step Editorial Ribbon -->
         <div class="mechanism-ribbon">
           <div class="mech-step">
             <span class="mech-num">I</span>
             <h4>中立（無感情）</h4>
             <p>波風を立てまいと「何も感じない」姿勢で対話に臨む</p>
           </div>
-          <div class="mech-sep" aria-hidden="true">⟶</div>
+          <div class="mech-sep" aria-hidden="true">↓</div>
           <div class="mech-step is-highlight">
             <span class="mech-num">II</span>
             <h4>関与の低下</h4>
             <p>脅威ではなく、相手への関心・心理的関与そのものが薄れる</p>
           </div>
-          <div class="mech-sep" aria-hidden="true">⟶</div>
+          <div class="mech-sep" aria-hidden="true">↓</div>
           <div class="mech-step">
             <span class="mech-num">III</span>
             <h4>関係の冷却</h4>
@@ -622,7 +575,7 @@
     </section>
 
     <!-- ====================================================================
-         CHAPTER V: ARCHIVE & CAVEATS (Filterable Index)
+         CHAPTER V: ARCHIVE & CAVEATS
          ==================================================================== -->
     <section class="folio-section folio-section--archive" id="archive">
       <div class="folio-container">
