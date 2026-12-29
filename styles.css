@@ -276,28 +276,44 @@ code {
 }
 
 /* --------------------------------------------------------------------------
-   Frameless Inline Data Strip (No box background, no card border)
+   Frameless Academic Charts (Scale gridlines + crisp bars, zero box clutter)
    -------------------------------------------------------------------------- */
-.data-strip {
-  margin: 2.8rem 0 3rem;
-  padding: 1.8rem 0;
+.chart-block {
+  margin: 2.8rem 0 3.1rem;
+  padding: 1.65rem 0;
   border-top: 1px solid var(--dark-rule);
   border-bottom: 1px solid var(--dark-rule);
 }
 
-.data-strip__title {
+.chart-block__title {
   font-family: var(--font-ui);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #e2d8c5;
+  margin-bottom: 1.15rem;
+}
+
+.chart-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
   color: var(--dark-muted);
-  margin-bottom: 1.35rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(232, 225, 212, 0.14);
+  margin-bottom: 1rem;
 }
 
-.bar-row + .bar-row {
-  margin-top: 1.05rem;
+.chart-rows {
+  position: relative;
 }
 
-.bar-row__top {
+.c-row + .c-row {
+  margin-top: 1.15rem;
+}
+
+.c-row__head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -305,40 +321,49 @@ code {
   margin-bottom: 0.35rem;
 }
 
-.bar-row__name {
-  font-size: 0.9rem;
+.c-row__label {
+  font-size: 0.89rem;
   color: var(--dark-ink);
 }
 
-.bar-row__val {
+.c-row__num {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   white-space: nowrap;
   color: var(--dark-muted);
 }
 
-.bar-row--emphasis .bar-row__name,
-.bar-row--emphasis .bar-row__val {
+.c-row--accent .c-row__label,
+.c-row--accent .c-row__num {
   color: var(--brass);
   font-weight: 600;
 }
 
-.bar-row__rail {
-  height: 3px;
-  background: rgba(232, 225, 212, 0.12);
+.c-row__plot {
+  height: 11px;
+  background-color: rgba(232, 225, 212, 0.07);
+  background-image: linear-gradient(
+    90deg,
+    rgba(232, 225, 212, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
 }
 
-.bar-row__rail span {
-  display: block;
+.c-row__bar {
   height: 100%;
-  background: rgba(232, 225, 212, 0.55);
+  background: rgba(232, 225, 212, 0.56);
 }
 
-.bar-row--emphasis .bar-row__rail span {
+.c-row--accent .c-row__bar {
   background: var(--brass);
 }
 
-.data-strip__note {
+.c-row__bar--null {
+  background: #b85a4b;
+}
+
+.chart-block__note {
   margin: 1.25rem 0 0 !important;
   font-family: var(--font-ui);
   font-size: 0.78rem;
@@ -387,20 +412,28 @@ code {
 }
 
 /* --------------------------------------------------------------------------
-   Quiet Inline Switcher on Parchment (No box, just hairline tabs)
+   Quiet Inline Switcher + Interactive Chart on Parchment (No box)
    -------------------------------------------------------------------------- */
 .inline-switch {
-  margin: 2.2rem 0 2.5rem;
-  padding: 1.2rem 0 1.35rem;
+  margin: 2.5rem 0 2.8rem;
+  padding: 1.45rem 0 1.55rem;
   border-top: 1px solid var(--parchment-rule);
   border-bottom: 1px solid var(--parchment-rule);
+}
+
+.inline-switch__caption {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--parchment-ink);
+  margin-bottom: 0.85rem;
 }
 
 .inline-switch__tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 1.25rem;
 }
 
 .sw-tab {
@@ -422,11 +455,59 @@ code {
   font-weight: 500;
 }
 
-.inline-switch__result {
-  margin: 0 !important;
-  font-size: 0.94rem;
-  line-height: 1.85;
+.p-bar + .p-bar {
+  margin-top: 1rem;
+}
+
+.p-bar__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3rem 0.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
   color: var(--parchment-ink);
+  margin-bottom: 0.35rem;
+}
+
+.p-bar__head strong {
+  font-weight: 500;
+  color: var(--parchment-muted);
+}
+
+.p-bar__head strong.is-accent {
+  color: #7c4d15;
+  font-weight: 700;
+}
+
+.p-bar__plot {
+  height: 11px;
+  background-color: rgba(97, 76, 34, 0.1);
+  background-image: linear-gradient(
+    90deg,
+    rgba(97, 76, 34, 0.16) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+.p-bar__fill {
+  height: 100%;
+  background: #6c6153;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.p-bar__fill.is-accent {
+  background: #8e5b1e;
+}
+
+.inline-switch__result {
+  margin: 1.15rem 0 0 !important;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--parchment-muted);
 }
 
 /* --------------------------------------------------------------------------

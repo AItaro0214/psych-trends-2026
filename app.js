@@ -231,27 +231,55 @@
   window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
 
-  /* 2. Quiet inline switcher for attachment style */
+  /* 2. Quiet inline switcher + animated chart for attachment style */
   const resultEl = document.getElementById("attachmentResult");
+  const warmthVal = document.getElementById("warmthVal");
+  const warmthBar = document.getElementById("warmthBar");
+  const compVal = document.getElementById("compVal");
+  const compBar = document.getElementById("compBar");
   const tabs = Array.from(document.querySelectorAll(".sw-tab"));
-  const texts = {
-    average:
-      "温かさは大きく上昇（<em>d</em> = 0.70）するが、有能さの評価には有意差なし（<em>p</em> = .141）。ビッグファイブ性格特性による違いも見られなかった。",
-    insecure:
-      "温かさ（<em>d</em> = 0.70）だけでなく、<strong>専門的な有能さの評価も有意に上昇</strong>。関係不安が強い相手にとって、非言語の安定感は信頼の証として働く。",
+
+  const modes = {
+    average: {
+      warmthText: "大幅に上昇（<em>d</em> = 0.70）",
+      warmthPct: "78%",
+      compText: "有意差なし（<em>p</em> = .141）",
+      compPct: "18%",
+      compAccent: false,
+      note:
+        "平均的には「温かい人だ」という印象を大きく高めるが、専門的有能さの証明にはならない。ビッグファイブ性格特性による違いも見られなかった。",
+    },
+    insecure: {
+      warmthText: "大幅に上昇（<em>d</em> = 0.70）",
+      warmthPct: "78%",
+      compText: "有意に上昇（温かさ＋有能さの二重シグナル）",
+      compPct: "72%",
+      compAccent: true,
+      note:
+        "不安型など愛着が不安定な視聴者に限っては、非言語的共感が「温かさ」だけでなく「専門的な有能さ」の評価も押し上げた。",
+    },
   };
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      const mode = tab.dataset.attachment;
+      const m = modes[tab.dataset.attachment];
+      if (!m) return;
       tabs.forEach((t) => {
         const active = t === tab;
         t.classList.toggle("is-active", active);
         t.setAttribute("aria-selected", String(active));
       });
-      if (resultEl && texts[mode]) {
-        resultEl.innerHTML = texts[mode];
+      if (warmthVal) warmthVal.innerHTML = m.warmthText;
+      if (warmthBar) warmthBar.style.width = m.warmthPct;
+      if (compVal) {
+        compVal.innerHTML = m.compText;
+        compVal.classList.toggle("is-accent", m.compAccent);
       }
+      if (compBar) {
+        compBar.style.width = m.compPct;
+        compBar.classList.toggle("is-accent", m.compAccent);
+      }
+      if (resultEl) resultEl.textContent = m.note;
     });
   });
 

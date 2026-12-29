@@ -86,47 +86,64 @@
           もうひとつは、Cuijpersらによる行動活性化（BA）の包括的メタ分析だ。105件のRCT・13,933人という圧倒的な規模で、外来うつ病に対して対照群比 <strong>SMD = 0.67</strong> の中〜大の効果を示し、12か月後まで維持されていた。しかも他の精神療法との直接比較に有意差はない。複雑な認知の書き換えを伴うフルCBTと同等の効果を、よりシンプルで展開しやすい行動活性化で得られることになる。
         </p>
 
-        <!-- Minimal, frameless inline data comparison (No boxes, no colored left borders) -->
-        <figure class="data-strip" aria-label="2026年の主な心理療法・AI介入の効果量比較">
-          <figcaption class="data-strip__title">主な介入の効果量（絶対値による概観）</figcaption>
-          <div class="bar-list">
-            <div class="bar-row bar-row--emphasis">
-              <div class="bar-row__top">
-                <span class="bar-row__name">本人の捉え方に合う療法の選択<sup>※1</sup></span>
-                <span class="bar-row__val"><em>d</em> = 0.87</span>
+        <!-- Crisp frameless academic bar chart with scale grid -->
+        <figure class="chart-block" aria-label="2026年の主な心理療法・AI介入の効果量比較グラフ">
+          <figcaption class="chart-block__title">図1　主な心理療法・AI介入の効果量（絶対値による概観）</figcaption>
+          <div class="chart-scale" aria-hidden="true">
+            <span>0.0</span>
+            <span>0.25</span>
+            <span>0.50</span>
+            <span>0.75</span>
+            <span>1.0</span>
+          </div>
+          <div class="chart-rows">
+            <div class="c-row c-row--accent">
+              <div class="c-row__head">
+                <span class="c-row__label">本人の捉え方に合う療法の選択<sup>※1</sup></span>
+                <span class="c-row__num"><em>d</em> = 0.87</span>
               </div>
-              <div class="bar-row__rail"><span style="width: 87%"></span></div>
+              <div class="c-row__plot">
+                <div class="c-row__bar" style="width: 87%"></div>
+              </div>
             </div>
-            <div class="bar-row">
-              <div class="bar-row__top">
-                <span class="bar-row__name">行動活性化 BA（対照群比・105 RCT）</span>
-                <span class="bar-row__val">SMD = 0.67</span>
+            <div class="c-row">
+              <div class="c-row__head">
+                <span class="c-row__label">行動活性化 BA（対照群比・105 RCT）</span>
+                <span class="c-row__num">SMD = 0.67</span>
               </div>
-              <div class="bar-row__rail"><span style="width: 67%"></span></div>
+              <div class="c-row__plot">
+                <div class="c-row__bar" style="width: 67%"></div>
+              </div>
             </div>
-            <div class="bar-row">
-              <div class="bar-row__top">
-                <span class="bar-row__name">AIチャットボットCBT（うつ症状）</span>
-                <span class="bar-row__val">|<em>d</em>| = 0.40</span>
+            <div class="c-row">
+              <div class="c-row__head">
+                <span class="c-row__label">AIチャットボットCBT（うつ症状）</span>
+                <span class="c-row__num">|<em>d</em>| = 0.40</span>
               </div>
-              <div class="bar-row__rail"><span style="width: 40%"></span></div>
+              <div class="c-row__plot">
+                <div class="c-row__bar" style="width: 40%"></div>
+              </div>
             </div>
-            <div class="bar-row">
-              <div class="bar-row__top">
-                <span class="bar-row__name">AIチャットボットCBT（不安症状）</span>
-                <span class="bar-row__val">|<em>d</em>| = 0.03</span>
+            <div class="c-row">
+              <div class="c-row__head">
+                <span class="c-row__label">AIチャットボットCBT（不安症状）</span>
+                <span class="c-row__num">|<em>d</em>| = 0.03</span>
               </div>
-              <div class="bar-row__rail"><span style="width: 3%"></span></div>
+              <div class="c-row__plot">
+                <div class="c-row__bar" style="width: 3%"></div>
+              </div>
             </div>
-            <div class="bar-row">
-              <div class="bar-row__top">
-                <span class="bar-row__name">ACT vs 他の確立された心理療法（34 RCT）</span>
-                <span class="bar-row__val"><em>g</em> = −0.01</span>
+            <div class="c-row">
+              <div class="c-row__head">
+                <span class="c-row__label">ACT vs 他の確立された心理療法（34 RCT）</span>
+                <span class="c-row__num"><em>g</em> = −0.01</span>
               </div>
-              <div class="bar-row__rail"><span style="width: 1.5%"></span></div>
+              <div class="c-row__plot">
+                <div class="c-row__bar c-row__bar--null" style="width: 1.5%"></div>
+              </div>
             </div>
           </div>
-          <p class="data-strip__note">
+          <p class="chart-block__note">
             ※1 うつ病RCTの参加者99人を事後分類し、治療前のインタビューで語られた「なぜ自分はつらいのか」という捉え方に合う療法（CBTか短期力動療法）を受けた群を比較した概念実証。無作為割付ではないため、今後の前向き検証が必要。
           </p>
         </figure>
@@ -138,6 +155,41 @@
         <p>
           こうした検証と並行して、「治療を途中でやめてしまう壁」や「過去データの訂正」への目配りも厳しくなっている。米国退役軍人のPTSDを対象とした最大規模のRCT（916人）では、持続エクスポージャー療法（PE）の中断率が <strong>52.31%</strong> と、認知処理療法（CPT）の <strong>45.77%</strong> を有意に上回り、その差は第3セッション以降に開いていた。また、2026年3月に話題を呼んだ「セラピスト30人のうち47%に得意な療法がある」とする個人データメタ分析は、組み入れ試験1件の振り分け誤りが見つかり、同年12月に全数値が訂正されている。
         </p>
+
+        <!-- Chart 2: PTSD Dropout Rate Comparison -->
+        <figure class="chart-block" aria-label="PTSD治療の中断率比較グラフ">
+          <figcaption class="chart-block__title">図2　米国退役軍人PTSD試験（916人）における治療中断率</figcaption>
+          <div class="chart-scale" aria-hidden="true">
+            <span>0%</span>
+            <span>25%</span>
+            <span>50%</span>
+            <span>75%</span>
+            <span>100%</span>
+          </div>
+          <div class="chart-rows">
+            <div class="c-row c-row--accent">
+              <div class="c-row__head">
+                <span class="c-row__label">持続エクスポージャー療法（PE・455人）</span>
+                <span class="c-row__num">52.31%</span>
+              </div>
+              <div class="c-row__plot">
+                <div class="c-row__bar" style="width: 52.31%"></div>
+              </div>
+            </div>
+            <div class="c-row">
+              <div class="c-row__head">
+                <span class="c-row__label">認知処理療法（CPT・461人）</span>
+                <span class="c-row__num">45.77%</span>
+              </div>
+              <div class="c-row__plot">
+                <div class="c-row__bar" style="width: 45.77%"></div>
+              </div>
+            </div>
+          </div>
+          <p class="chart-block__note">
+            第3セッション以降からCPTの継続率が有意に上回る（Harper et al., <em>JCCP</em>, 2026）。
+          </p>
+        </figure>
       </div>
     </article>
 
@@ -171,16 +223,33 @@
           例外は、不安型など<strong>愛着が不安定な視聴者</strong>だった。彼らに限っては、非言語的な共感が高いセラピストを「温かい」だけでなく「有能だ」とも高く評価したのである。対人関係に不安を抱えやすい相手にとって、言葉以外の落ち着いた同調は、単なる優しさではなく専門的な信頼の証として機能する。
         </p>
 
-        <!-- Quiet inline switcher (No box frame, just clean hairline typography) -->
-        <div class="inline-switch" aria-label="愛着スタイルによる評価の違い">
+        <!-- Quiet inline switcher with interactive bar chart on parchment -->
+        <figure class="inline-switch" aria-label="愛着スタイルによる非言語的共感の評価グラフ">
+          <figcaption class="inline-switch__caption">図3　高い非言語的共感がセラピスト評価に与える影響（257人RCT）</figcaption>
           <div class="inline-switch__tabs" role="tablist">
             <button class="sw-tab is-active" type="button" role="tab" aria-selected="true" data-attachment="average">一般の視聴者（全体平均）</button>
             <button class="sw-tab" type="button" role="tab" aria-selected="false" data-attachment="insecure">愛着が不安定な視聴者</button>
           </div>
-          <p class="inline-switch__result" id="attachmentResult" aria-live="polite">
-            温かさは大きく上昇（<em>d</em> = 0.70）するが、有能さの評価には有意差なし（<em>p</em> = .141）。ビッグファイブ性格特性による違いも見られなかった。
-          </p>
-        </div>
+          <div class="parchment-chart" aria-live="polite">
+            <div class="p-bar">
+              <div class="p-bar__head">
+                <span>温かさの評価（Warmth）</span>
+                <strong id="warmthVal">大幅に上昇（<em>d</em> = 0.70）</strong>
+              </div>
+              <div class="p-bar__plot"><div class="p-bar__fill is-accent" id="warmthBar" style="width: 78%"></div></div>
+            </div>
+            <div class="p-bar">
+              <div class="p-bar__head">
+                <span>専門的な有能さ（Competence）</span>
+                <strong id="compVal">有意差なし（<em>p</em> = .141）</strong>
+              </div>
+              <div class="p-bar__plot"><div class="p-bar__fill" id="compBar" style="width: 18%"></div></div>
+            </div>
+            <p class="inline-switch__result" id="attachmentResult">
+              平均的には「温かい人だ」という印象を大きく高めるが、専門的有能さの証明にはならない。ビッグファイブ性格特性による違いも見られなかった。
+            </p>
+          </div>
+        </figure>
 
         <p>
           一方で、支援者側の「まなざし」がどれほど簡単に揺らぐかを示したのが、米国のプライマリケア臨床医167人を対象にしたカルテ実験（Beltrán et al., 2026）だ。経過の悪い患者の記録に<strong>「服薬不遵守（nonadherent）」</strong>というラベルだけが書かれていると、臨床医の共感は下がり、結果を本人の責任と見なす傾向や、診療終了を容認する態度が強まった。
